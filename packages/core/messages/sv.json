@@ -559,7 +559,8 @@
             "organization_role": "Roll i aktiv organisation",
             "organization_permissions": "Behörigheter i den aktiva organisationen",
             "organization_teams": "Team i den aktiva organisationen",
-            "organizations": "Medlemskap i organisationer"
+            "organizations": "Medlemskap i organisationer",
+            "organization_ids": "ID:n för organisationer som användaren tillhör"
           }
         },
         "actions": {

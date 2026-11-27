@@ -559,7 +559,8 @@
             "organization_role": "アクティブな組織でのロール",
             "organization_permissions": "アクティブな組織での権限",
             "organization_teams": "アクティブな組織でのチーム",
-            "organizations": "組織のメンバーシップ"
+            "organizations": "組織のメンバーシップ",
+            "organization_ids": "所属組織の ID"
           }
         },
         "actions": {

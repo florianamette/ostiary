@@ -559,7 +559,8 @@
             "organization_role": "Role v aktivní organizaci",
             "organization_permissions": "Oprávnění v aktivní organizaci",
             "organization_teams": "Týmy v aktivní organizaci",
-            "organizations": "Členství v organizacích"
+            "organizations": "Členství v organizacích",
+            "organization_ids": "ID organizací, jejichž je uživatel členem"
           }
         },
         "actions": {

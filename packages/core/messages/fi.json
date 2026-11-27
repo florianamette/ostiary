@@ -559,7 +559,8 @@
             "organization_role": "Rooli aktiivisessa organisaatiossa",
             "organization_permissions": "Oikeudet aktiivisessa organisaatiossa",
             "organization_teams": "Tiimit aktiivisessa organisaatiossa",
-            "organizations": "Organisaatiojäsenyydet"
+            "organizations": "Organisaatiojäsenyydet",
+            "organization_ids": "Käyttäjän organisaatioiden tunnukset"
           }
         },
         "actions": {

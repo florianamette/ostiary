@@ -559,7 +559,8 @@
             "organization_role": "Rol in de actieve organisatie",
             "organization_permissions": "Rechten in de actieve organisatie",
             "organization_teams": "Teams in de actieve organisatie",
-            "organizations": "Lidmaatschappen van organisaties"
+            "organizations": "Lidmaatschappen van organisaties",
+            "organization_ids": "ID’s van organisaties waarvan de gebruiker lid is"
           }
         },
         "actions": {

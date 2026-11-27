@@ -559,7 +559,8 @@
             "organization_role": "सक्रिय संगठन में भूमिका",
             "organization_permissions": "सक्रिय संगठन में अनुमतियाँ",
             "organization_teams": "सक्रिय संगठन में टीमें",
-            "organizations": "संगठन सदस्यताएँ"
+            "organizations": "संगठन सदस्यताएँ",
+            "organization_ids": "सदस्यता वाले संगठनों के आईडी"
           }
         },
         "actions": {

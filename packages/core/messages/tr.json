@@ -559,7 +559,8 @@
             "organization_role": "Etkin kuruluştaki rol",
             "organization_permissions": "Etkin kuruluştaki izinler",
             "organization_teams": "Etkin kuruluştaki ekipler",
-            "organizations": "Kuruluş üyelikleri"
+            "organizations": "Kuruluş üyelikleri",
+            "organization_ids": "Kullanıcının üye olduğu kuruluşların kimlikleri"
           }
         },
         "actions": {

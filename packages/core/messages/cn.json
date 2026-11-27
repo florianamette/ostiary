@@ -559,7 +559,8 @@
             "organization_role": "在当前组织中的角色",
             "organization_permissions": "当前组织中的权限",
             "organization_teams": "当前组织中的团队",
-            "organizations": "所属组织"
+            "organizations": "所属组织",
+            "organization_ids": "所属组织的 ID"
           }
         },
         "actions": {

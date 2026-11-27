@@ -559,7 +559,8 @@
             "organization_role": "활성 조직에서의 역할",
             "organization_permissions": "활성 조직에서의 권한",
             "organization_teams": "활성 조직에서의 팀",
-            "organizations": "조직 멤버십"
+            "organizations": "조직 멤버십",
+            "organization_ids": "소속 조직 ID"
           }
         },
         "actions": {

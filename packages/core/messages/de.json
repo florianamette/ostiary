@@ -559,7 +559,8 @@
             "organization_role": "Rolle in der aktiven Organisation",
             "organization_permissions": "Berechtigungen in der aktiven Organisation",
             "organization_teams": "Teams in der aktiven Organisation",
-            "organizations": "Organisationsmitgliedschaften"
+            "organizations": "Organisationsmitgliedschaften",
+            "organization_ids": "IDs der Organisationen des Benutzers"
           }
         },
         "actions": {
