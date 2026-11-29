@@ -282,7 +282,8 @@ function PolicyGroupCard({ group, policy }: { group: Group; policy: AuthPolicy }
   const [editing, setEditing] = React.useState(false);
   const title = t(`groups.${group.id}.title`);
   return (
-    <Card className="border-border/80 shadow-sm">
+    // A card left alone on the last row takes the whole row rather than leaving half of it empty.
+    <Card className="border-border/80 shadow-sm lg:odd:last:col-span-2">
       <CardHeader>
         <CardTitle>{title}</CardTitle>
         <CardDescription>{t(`groups.${group.id}.description`)}</CardDescription>

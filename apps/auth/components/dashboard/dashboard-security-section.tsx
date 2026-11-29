@@ -229,8 +229,13 @@ export function DashboardSecuritySection({
                           </div>
                         </TableCell>
                         <TableCell className="hidden align-top text-sm text-muted-foreground md:table-cell">
-                          {[s.country ? countryName(getHtmlLang(locale as AppLocale), s.country) : null, s.ipAddress].filter(Boolean).join(" · ") ||
-                            t("none")}
+                          {[s.country ? countryName(getHtmlLang(locale as AppLocale), s.country) : null, s.ipAddress].filter(Boolean).join(" · ") || (
+                            // Nothing recorded (no IP or country known): a dash, read out as "None".
+                            <>
+                              <span aria-hidden>—</span>
+                              <span className="sr-only">{t("none")}</span>
+                            </>
+                          )}
                         </TableCell>
                         <TableCell className="text-right align-top">
                           <Button
