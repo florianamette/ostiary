@@ -1,6 +1,7 @@
 "use client";
 
-import { CopyIcon } from "lucide-react";
+import * as React from "react";
+import { ChevronDownIcon, CopyIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -8,11 +9,15 @@ import { Button } from "@ostiary/core/components/ui/button";
 import { Field, FieldTitle } from "@ostiary/core/components/ui/field";
 import { Input } from "@ostiary/core/components/ui/input";
 import { Label } from "@ostiary/core/components/ui/label";
+import { cn } from "@ostiary/core/lib/utils";
 import type { EventTypeOption } from "@/components/admin/webhooks/admin-webhooks-panel";
 
 const GROUPS: EventTypeOption["group"][] = ["users", "security", "organizations"];
 
-/** The events to send, in groups (users, security, organizations), each with select all. */
+/**
+ * The events to send, in groups (users, security, organizations), each with select all. The
+ * groups start folded to their count (6/6), so the form stays short; each opens on its own.
+ */
 export function EventChoices({
   idPrefix,
   eventTypes,
@@ -28,6 +33,7 @@ export function EventChoices({
 }) {
   const t = useTranslations("admin.pages.webhooks.panel");
   const all = selected.size === eventTypes.length;
+  const [open, setOpen] = React.useState<ReadonlySet<string>>(new Set());
   const toggle = (types: string[], on: boolean) => {
     const next = new Set(selected);
     for (const type of types) {
@@ -60,7 +66,7 @@ export function EventChoices({
           return (
             <fieldset key={group} className="rounded-md border border-border/80">
               <legend className="sr-only">{t(`groups.${group}`)}</legend>
-              <div className="flex items-center gap-3 border-b border-border/60 bg-muted/40 px-3 py-2">
+              <div className={cn("flex items-center gap-3 bg-muted/40 py-1 pl-3 pr-1", open.has(group) && "border-b border-border/60")}>
                 <input
                   id={groupId}
                   type="checkbox"
@@ -78,8 +84,25 @@ export function EventChoices({
                     {chosen}/{types.length}
                   </span>
                 </Label>
+                <Button
+                  type="button"
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label={t(`groups.${group}`)}
+                  aria-expanded={open.has(group)}
+                  aria-controls={`${groupId}-events`}
+                  onClick={() =>
+                    setOpen((current) => {
+                      const next = new Set(current);
+                      if (!next.delete(group)) next.add(group);
+                      return next;
+                    })
+                  }
+                >
+                  <ChevronDownIcon className={cn("transition-transform", open.has(group) && "rotate-180")} aria-hidden />
+                </Button>
               </div>
-              <ul className="divide-y divide-border/60">
+              <ul id={`${groupId}-events`} hidden={!open.has(group)} className="divide-y divide-border/60">
                 {events.map((event) => {
                   const id = `${idPrefix}-${event.type}`;
                   return (
