@@ -9,7 +9,7 @@ test("a missing or unknown link offers sign-in only", async ({ page }) => {
   for (const url of ["/en/keep-account", `/en/keep-account?token=${"a".repeat(43)}`]) {
     await page.goto(url);
     const main = page.getByRole("main");
-    await expect(main.getByText("Keep your account")).toBeVisible();
+    await expect(main.getByText("Keep your account", { exact: true })).toBeVisible();
     await expect(main.getByRole("alert")).toContainText("This link has expired or was already used");
     await expect(main.getByRole("button", { name: "Keep my account" })).toHaveCount(0);
     await expect(main.getByRole("link", { name: "Go to sign-in" })).toBeVisible();
