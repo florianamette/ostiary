@@ -1962,7 +1962,8 @@
             "require_password_change": "Heeft een wachtwoordwijziging vereist",
             "cancel_password_change": "Heeft een wachtwoordwijziging geannuleerd",
             "inactive_disabled": "Uitgeschakeld na inactiviteit",
-            "inactive_deleted": "Verwijderd na inactiviteit"
+            "inactive_deleted": "Verwijderd na inactiviteit",
+            "inactive_kept": "Behouden na inactiviteitswaarschuwing"
           },
           "oauth_client": {
             "create": "OAuth-client geregistreerd",
@@ -3338,8 +3339,8 @@
         "disable": "Het {brand}-account {email} is lang niet gebruikt. Het wordt op {date} uitgeschakeld en kan zich dan niet meer aanmelden.",
         "delete": "Het {brand}-account {email} is lang niet gebruikt. Het wordt op {date} verwijderd, met alles wat eraan gekoppeld is."
       },
-      "keep": "Meld je vóór die datum aan om het te houden. Verder hoef je niets te doen.",
-      "button": "Aanmelden en mijn account houden",
+      "keep": "Om het te behouden, gebruik je de knop hieronder of log je voor die datum in. Meer hoef je niet te doen.",
+      "button": "Mijn account behouden",
       "footnote": "Je krijgt deze e-mail omdat accounts die lang niet gebruikt zijn op deze dienst worden gesloten."
     }
   },
@@ -3376,6 +3377,18 @@
     "doneBody": "Je account is overal afgemeld. Open de e-mail die we net hebben gestuurd om een nieuw wachtwoord te kiezen. Gebruik je tweestapsverificatie, controleer dan of je authenticator en passkeys nog van jou zijn.",
     "errors": {
       "invalid": "Deze link is verlopen of al gebruikt. Herstel voor de zekerheid je wachtwoord via de aanmeldpagina.",
+      "failed": "Er ging iets mis. Probeer het opnieuw."
+    }
+  },
+  "keepAccount": {
+    "title": "Je account behouden",
+    "description": "Bevestig dat je dit account nog gebruikt, dan wordt het niet gesloten. Je hoeft niet in te loggen.",
+    "confirm": "Mijn account behouden",
+    "toSignIn": "Naar inloggen",
+    "doneTitle": "Je account blijft bestaan",
+    "doneBody": "Het telt vanaf vandaag als gebruikt. Als het weer lang ongebruikt blijft, mailen we je voordat er iets gebeurt.",
+    "errors": {
+      "invalid": "Deze link is verlopen of al gebruikt. Log in om je account te behouden.",
       "failed": "Er ging iets mis. Probeer het opnieuw."
     }
   },

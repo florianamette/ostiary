@@ -1962,7 +1962,8 @@
             "require_password_change": "Exigió un cambio de contraseña",
             "cancel_password_change": "Canceló un cambio de contraseña",
             "inactive_disabled": "Desactivada por inactividad",
-            "inactive_deleted": "Eliminada por inactividad"
+            "inactive_deleted": "Eliminada por inactividad",
+            "inactive_kept": "Conservada tras un aviso de inactividad"
           },
           "oauth_client": {
             "create": "Registró un cliente OAuth",
@@ -3338,8 +3339,8 @@
         "disable": "La cuenta de {brand} {email} lleva mucho tiempo sin usarse. Se desactivará el {date} y ya no podrá iniciar sesión.",
         "delete": "La cuenta de {brand} {email} lleva mucho tiempo sin usarse. Se eliminará el {date}, con todo lo vinculado."
       },
-      "keep": "Para conservarla, inicia sesión antes. No hay que hacer nada más.",
-      "button": "Iniciar sesión y conservar mi cuenta",
+      "keep": "Para conservarla, usa el botón de abajo o inicia sesión antes de esa fecha. No hay que hacer nada más.",
+      "button": "Conservar mi cuenta",
       "footnote": "Recibes este correo porque las cuentas sin uso durante mucho tiempo se cierran en este servicio."
     }
   },
@@ -3376,6 +3377,18 @@
     "doneBody": "Se cerró la sesión de tu cuenta en todas partes. Abre el correo que acabamos de enviarte para elegir una contraseña nueva. Si usas la autenticación en dos pasos, comprueba que tu aplicación de autenticación y tus llaves de acceso siguen siendo tuyas.",
     "errors": {
       "invalid": "Este enlace caducó o ya se usó. Por seguridad, restablece tu contraseña desde la página de inicio de sesión.",
+      "failed": "Algo salió mal. Inténtalo de nuevo."
+    }
+  },
+  "keepAccount": {
+    "title": "Conservar tu cuenta",
+    "description": "Confirma que todavía usas esta cuenta y no se cerrará. No necesitas iniciar sesión.",
+    "confirm": "Conservar mi cuenta",
+    "toSignIn": "Ir a iniciar sesión",
+    "doneTitle": "Tu cuenta se conserva",
+    "doneBody": "Cuenta como usada desde hoy. Si vuelve a pasar mucho tiempo sin usarse, te escribiremos antes de hacer nada.",
+    "errors": {
+      "invalid": "Este enlace ha caducado o ya se usó. Inicia sesión para conservar tu cuenta.",
       "failed": "Algo salió mal. Inténtalo de nuevo."
     }
   },

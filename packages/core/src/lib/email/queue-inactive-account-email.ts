@@ -15,7 +15,7 @@ export type InactiveAccountEmailInput = {
     action: InactiveAction;
     /** When the account is disabled or deleted, at the earliest. */
     on: Date;
-    /** The sign-in page: signing in keeps the account. */
+    /** The "Keep my account" page (/keep-account, a single-use token); signing in also keeps it. */
     url: string;
 };
 

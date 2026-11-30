@@ -1962,7 +1962,8 @@
             "require_password_change": "Parola değişikliği istedi",
             "cancel_password_change": "Parola değişikliğini iptal etti",
             "inactive_disabled": "Etkinsizlik nedeniyle devre dışı bırakıldı",
-            "inactive_deleted": "Etkinsizlik nedeniyle silindi"
+            "inactive_deleted": "Etkinsizlik nedeniyle silindi",
+            "inactive_kept": "Etkinlik uyarısından sonra korundu"
           },
           "oauth_client": {
             "create": "OAuth istemcisi kaydetti",
@@ -3338,8 +3339,8 @@
         "disable": "{brand} hesabı {email} uzun süredir kullanılmadı. {date} tarihinde devre dışı bırakılacak ve artık giriş yapamayacak.",
         "delete": "{brand} hesabı {email} uzun süredir kullanılmadı. {date} tarihinde bağlı her şeyle birlikte silinecek."
       },
-      "keep": "Korumak için o tarihten önce giriş yapın. Başka bir şey yapmanız gerekmez.",
-      "button": "Giriş yap ve hesabımı koru",
+      "keep": "Korumak için aşağıdaki düğmeyi kullanın veya o tarihten önce oturum açın. Başka bir şey yapmanıza gerek yok.",
+      "button": "Hesabımı koru",
       "footnote": "Bu e-postayı, uzun süre kullanılmayan hesaplar bu hizmette kapatıldığı için alıyorsunuz."
     }
   },
@@ -3377,6 +3378,18 @@
     "errors": {
       "invalid": "Bu bağlantının süresi dolmuş veya zaten kullanılmış. Güvenlik için parolanızı oturum açma sayfasından sıfırlayın.",
       "failed": "Bir şeyler ters gitti. Tekrar deneyin."
+    }
+  },
+  "keepAccount": {
+    "title": "Hesabınızı koruyun",
+    "description": "Bu hesabı hâlâ kullandığınızı onaylayın, kapatılmayacak. Oturum açmanız gerekmez.",
+    "confirm": "Hesabımı koru",
+    "toSignIn": "Oturum açmaya git",
+    "doneTitle": "Hesabınız korunuyor",
+    "doneBody": "Bugünden itibaren kullanılmış sayılır. Yeniden uzun süre kullanılmazsa, bir şey olmadan önce size e-posta göndeririz.",
+    "errors": {
+      "invalid": "Bu bağlantının süresi doldu veya zaten kullanıldı. Hesabınızı korumak için oturum açın.",
+      "failed": "Bir sorun oluştu. Tekrar deneyin."
     }
   },
   "breachedPassword": {

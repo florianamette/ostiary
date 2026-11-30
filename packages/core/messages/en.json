@@ -1962,7 +1962,8 @@
             "require_password_change": "Required a password change",
             "cancel_password_change": "Cancelled a password change",
             "inactive_disabled": "Disabled after inactivity",
-            "inactive_deleted": "Deleted after inactivity"
+            "inactive_deleted": "Deleted after inactivity",
+            "inactive_kept": "Kept after an inactivity warning"
           },
           "oauth_client": {
             "create": "Registered OAuth client",
@@ -3338,8 +3339,8 @@
         "disable": "The {brand} account {email} has not been used for a long time. It will be disabled on {date}, and then can no longer sign in.",
         "delete": "The {brand} account {email} has not been used for a long time. It will be deleted on {date}, with everything linked to it."
       },
-      "keep": "To keep it, sign in before then. There is nothing else to do.",
-      "button": "Sign in to keep my account",
+      "keep": "To keep it, use the button below or sign in before then. There is nothing else to do.",
+      "button": "Keep my account",
       "footnote": "You get this email because accounts unused for a long time are closed on this service."
     }
   },
@@ -3376,6 +3377,18 @@
     "doneBody": "Your account was signed out everywhere. Open the email we just sent to choose a new password. If you use two-factor authentication, check that your authenticator and passkeys are still yours.",
     "errors": {
       "invalid": "This link has expired or was already used. To be safe, reset your password from the sign-in page.",
+      "failed": "Something went wrong. Try again."
+    }
+  },
+  "keepAccount": {
+    "title": "Keep your account",
+    "description": "Confirm that you still use this account, and it will not be closed. You don't need to sign in.",
+    "confirm": "Keep my account",
+    "toSignIn": "Go to sign-in",
+    "doneTitle": "Your account is kept",
+    "doneBody": "It counts as used from today. If it goes unused for a long time again, we will email you before anything happens.",
+    "errors": {
+      "invalid": "This link has expired or was already used. Sign in to keep your account.",
       "failed": "Something went wrong. Try again."
     }
   },

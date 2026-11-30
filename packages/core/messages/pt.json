@@ -1962,7 +1962,8 @@
             "require_password_change": "Exigiu uma alteração de senha",
             "cancel_password_change": "Cancelou uma alteração de senha",
             "inactive_disabled": "Desativada por inatividade",
-            "inactive_deleted": "Eliminada por inatividade"
+            "inactive_deleted": "Eliminada por inatividade",
+            "inactive_kept": "Mantida após aviso de inatividade"
           },
           "oauth_client": {
             "create": "Registrou cliente OAuth",
@@ -3338,8 +3339,8 @@
         "disable": "A conta {brand} {email} não é usada há muito tempo. Será desativada a {date} e deixará de poder entrar.",
         "delete": "A conta {brand} {email} não é usada há muito tempo. Será eliminada a {date}, com tudo o que lhe está ligado."
       },
-      "keep": "Para a manter, inicie sessão antes disso. Não há mais nada a fazer.",
-      "button": "Entrar e manter a minha conta",
+      "keep": "Para mantê-la, use o botão abaixo ou entre antes dessa data. Não há mais nada a fazer.",
+      "button": "Manter minha conta",
       "footnote": "Recebe este email porque as contas sem uso há muito tempo são encerradas neste serviço."
     }
   },
@@ -3377,6 +3378,18 @@
     "errors": {
       "invalid": "Este link expirou ou já foi usado. Por segurança, reponha a palavra-passe a partir da página de início de sessão.",
       "failed": "Algo correu mal. Tente novamente."
+    }
+  },
+  "keepAccount": {
+    "title": "Manter sua conta",
+    "description": "Confirme que você ainda usa esta conta e ela não será encerrada. Não é preciso entrar.",
+    "confirm": "Manter minha conta",
+    "toSignIn": "Ir para o login",
+    "doneTitle": "Sua conta foi mantida",
+    "doneBody": "Ela conta como usada a partir de hoje. Se ficar muito tempo sem uso de novo, enviaremos um email antes de qualquer ação.",
+    "errors": {
+      "invalid": "Este link expirou ou já foi usado. Entre para manter sua conta.",
+      "failed": "Algo deu errado. Tente novamente."
     }
   },
   "breachedPassword": {

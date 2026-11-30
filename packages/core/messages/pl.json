@@ -1962,7 +1962,8 @@
             "require_password_change": "Wymagał zmiany hasła",
             "cancel_password_change": "Anulował zmianę hasła",
             "inactive_disabled": "Wyłączone z powodu nieaktywności",
-            "inactive_deleted": "Usunięte z powodu nieaktywności"
+            "inactive_deleted": "Usunięte z powodu nieaktywności",
+            "inactive_kept": "Zachowane po ostrzeżeniu o nieaktywności"
           },
           "oauth_client": {
             "create": "Zarejestrowano klienta OAuth",
@@ -3338,8 +3339,8 @@
         "disable": "Konto {brand} {email} od dawna nie było używane. Zostanie wyłączone {date} i nie będzie można się na nie zalogować.",
         "delete": "Konto {brand} {email} od dawna nie było używane. Zostanie usunięte {date} wraz ze wszystkim, co z nim powiązane."
       },
-      "keep": "Aby je zachować, zaloguj się przed tą datą. Nic więcej nie trzeba robić.",
-      "button": "Zaloguj się i zachowaj konto",
+      "keep": "Aby je zachować, użyj przycisku poniżej lub zaloguj się przed tym terminem. Nic więcej nie trzeba robić.",
+      "button": "Zachowaj moje konto",
       "footnote": "Otrzymujesz ten e-mail, ponieważ długo nieużywane konta są w tym serwisie zamykane."
     }
   },
@@ -3376,6 +3377,18 @@
     "doneBody": "Twoje konto zostało wszędzie wylogowane. Otwórz wiadomość, którą właśnie wysłaliśmy, aby ustawić nowe hasło. Jeśli korzystasz z uwierzytelniania dwuskładnikowego, sprawdź, czy aplikacja uwierzytelniająca i klucze dostępu nadal należą do Ciebie.",
     "errors": {
       "invalid": "Ten link wygasł lub został już użyty. Dla bezpieczeństwa zresetuj hasło na stronie logowania.",
+      "failed": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  },
+  "keepAccount": {
+    "title": "Zachowaj swoje konto",
+    "description": "Potwierdź, że nadal używasz tego konta, a nie zostanie zamknięte. Nie musisz się logować.",
+    "confirm": "Zachowaj moje konto",
+    "toSignIn": "Przejdź do logowania",
+    "doneTitle": "Twoje konto zostaje",
+    "doneBody": "Od dziś liczy się jako używane. Jeśli znów długo nie będzie używane, napiszemy do Ciebie, zanim cokolwiek się stanie.",
+    "errors": {
+      "invalid": "Ten link wygasł lub został już użyty. Zaloguj się, aby zachować konto.",
       "failed": "Coś poszło nie tak. Spróbuj ponownie."
     }
   },
