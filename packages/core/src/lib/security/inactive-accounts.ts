@@ -1,7 +1,8 @@
-import { and, eq, sql } from "drizzle-orm";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { and, eq, gt, like, lt, sql } from "drizzle-orm";
 
 import { db } from "@ostiary/core/db/index";
-import { scimUser, session as sessionTable, user as userTable, userLastSignIn } from "@ostiary/core/db/schema";
+import { scimUser, session as sessionTable, user as userTable, userLastSignIn, verification } from "@ostiary/core/db/schema";
 import { isPlatformAdmin } from "@ostiary/core/lib/admin/user-has-admin-role";
 import { recordAudit } from "@ostiary/core/lib/audit";
 import { loadAuthPolicy } from "@ostiary/core/lib/auth-policy";
@@ -19,6 +20,10 @@ import { getBaseURL } from "@ostiary/core/lib/url";
  * (signing in keeps the account); at the limit, and at least that long after the email, the daily
  * cron disables (bans) or deletes the account. Admins, accounts a SCIM directory manages and
  * accounts already banned are left alone.
+ *
+ * The email's button opens /keep-account with a single-use token, valid until the account would
+ * be closed: one click keeps it, without signing in (keepAccount). Opening the page changes
+ * nothing, since mail scanners follow links; the person confirms with a button.
  */
 
 export { INACTIVE_REASON };
@@ -26,6 +31,11 @@ export { INACTIVE_REASON };
 export const INACTIVE_MESSAGE = "This account was disabled after a long time without use.";
 
 const DAY_MS = 86_400_000;
+/** Shape of a "Keep my account" token: 32 random bytes, base64url. */
+export const KEEP_ACCOUNT_TOKEN = /^[A-Za-z0-9_-]{43}$/;
+/** Prefix of those tokens in Better Auth's verification table (only their hash is stored). */
+const KEEP_ACCOUNT_PREFIX = "keep-account:";
+const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
 /** Accounts handled per cron run, so a run stays well within its time. */
 const BATCH = 50;
 
@@ -60,6 +70,7 @@ function asLocale(value: string | null): AppLocale {
 /** The daily run: warns, then disables or deletes. */
 export async function sweepInactiveAccounts(ctx: InactiveAccountsContext, now: Date = new Date()): Promise<InactiveSweep> {
     const counts: InactiveSweep = { warned: 0, disabled: 0, deleted: 0 };
+    await db.delete(verification).where(and(like(verification.identifier, `${KEEP_ACCOUNT_PREFIX}%`), lt(verification.expiresAt, now)));
     const policy = await loadAuthPolicy();
     if (!policy.inactiveDays || !policy.inactiveSince) return counts;
     const since = new Date(policy.inactiveSince);
@@ -133,7 +144,59 @@ async function warn(
         .values({ userId: row.id, signedInAt: null, locale: row.locale, warnedAt: now })
         .onConflictDoUpdate({ target: userLastSignIn.userId, set: { warnedAt: now } });
     const locale = asLocale(row.locale);
-    queueInactiveAccountEmail({ email: row.email, action, on, url: `${baseUrl}/${locale}/login`, locale });
+    const token = await createKeepAccountToken(row.id, on, now);
+    const url = `${baseUrl}/${locale}/keep-account?token=${encodeURIComponent(token)}`;
+    queueInactiveAccountEmail({ email: row.email, action, on, url, locale });
+}
+
+async function createKeepAccountToken(userId: string, expiresAt: Date, now: Date): Promise<string> {
+    const token = randomBytes(32).toString("base64url");
+    await db.insert(verification).values({
+        id: randomUUID(),
+        identifier: `${KEEP_ACCOUNT_PREFIX}${sha256(token)}`,
+        value: userId,
+        expiresAt,
+        createdAt: now,
+        updatedAt: now,
+    });
+    return token;
+}
+
+/** Whether a "Keep my account" token can still be used (the page shows its button only then). */
+export async function keepAccountTokenValid(token: string, now: Date = new Date()): Promise<boolean> {
+    if (!KEEP_ACCOUNT_TOKEN.test(token)) return false;
+    const [row] = await db
+        .select({ id: verification.id })
+        .from(verification)
+        .where(and(eq(verification.identifier, `${KEEP_ACCOUNT_PREFIX}${sha256(token)}`), gt(verification.expiresAt, now)))
+        .limit(1);
+    return Boolean(row);
+}
+
+/**
+ * "Keep my account", from the warning email: counts as a sign-in for this rule, so the account
+ * is active again from now. Uses the token up; returns false when it is unknown, used or expired.
+ */
+export async function keepAccount(token: string, ipAddress: string | null, now: Date = new Date()): Promise<boolean> {
+    if (!KEEP_ACCOUNT_TOKEN.test(token)) return false;
+    const [row] = await db
+        .delete(verification)
+        .where(and(eq(verification.identifier, `${KEEP_ACCOUNT_PREFIX}${sha256(token)}`), gt(verification.expiresAt, now)))
+        .returning({ userId: verification.value });
+    if (!row) return false;
+    const [account] = await db.select({ id: userTable.id, email: userTable.email }).from(userTable).where(eq(userTable.id, row.userId)).limit(1);
+    if (!account) return false;
+    await db
+        .insert(userLastSignIn)
+        .values({ userId: account.id, signedInAt: now, locale: null, warnedAt: null })
+        .onConflictDoUpdate({ target: userLastSignIn.userId, set: { signedInAt: now, warnedAt: null } });
+    await recordAudit({
+        actor: null,
+        action: "user.inactive_kept",
+        target: { type: "user", id: account.id, label: account.email },
+        ipAddress,
+    });
+    return true;
 }
 
 async function act(ctx: InactiveAccountsContext, row: { id: string; email: string }, action: InactiveAction, days: number, lastActive: Date) {

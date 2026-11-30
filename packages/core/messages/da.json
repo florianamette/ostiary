@@ -1962,7 +1962,8 @@
             "require_password_change": "Krævede et adgangskodeskift",
             "cancel_password_change": "Annullerede et adgangskodeskift",
             "inactive_disabled": "Deaktiveret efter inaktivitet",
-            "inactive_deleted": "Slettet efter inaktivitet"
+            "inactive_deleted": "Slettet efter inaktivitet",
+            "inactive_kept": "Bevaret efter inaktivitetsadvarsel"
           },
           "oauth_client": {
             "create": "Registrerede OAuth-klient",
@@ -3338,8 +3339,8 @@
         "disable": "{brand}-kontoen {email} har ikke været brugt i lang tid. Den deaktiveres den {date} og kan derefter ikke logge ind.",
         "delete": "{brand}-kontoen {email} har ikke været brugt i lang tid. Den slettes den {date} med alt, der er knyttet til den."
       },
-      "keep": "Log ind inden da for at beholde den. Der er ikke andet at gøre.",
-      "button": "Log ind og behold min konto",
+      "keep": "Brug knappen nedenfor, eller log ind inden da, for at beholde den. Mere skal du ikke gøre.",
+      "button": "Behold min konto",
       "footnote": "Du får denne e-mail, fordi konti, der ikke har været brugt længe, lukkes på denne tjeneste."
     }
   },
@@ -3376,6 +3377,18 @@
     "doneBody": "Din konto blev logget ud overalt. Åbn den mail, vi lige har sendt, for at vælge en ny adgangskode. Hvis du bruger totrinsgodkendelse, så tjek, at din godkendelsesapp og dine adgangsnøgler stadig er dine.",
     "errors": {
       "invalid": "Linket er udløbet eller allerede brugt. Nulstil for en sikkerheds skyld din adgangskode fra loginsiden.",
+      "failed": "Noget gik galt. Prøv igen."
+    }
+  },
+  "keepAccount": {
+    "title": "Behold din konto",
+    "description": "Bekræft, at du stadig bruger kontoen, så bliver den ikke lukket. Du behøver ikke logge ind.",
+    "confirm": "Behold min konto",
+    "toSignIn": "Gå til login",
+    "doneTitle": "Din konto bevares",
+    "doneBody": "Den tæller som brugt fra i dag. Hvis den igen står ubrugt længe, skriver vi til dig, før der sker noget.",
+    "errors": {
+      "invalid": "Linket er udløbet eller allerede brugt. Log ind for at beholde din konto.",
       "failed": "Noget gik galt. Prøv igen."
     }
   },

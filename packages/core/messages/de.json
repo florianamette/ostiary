@@ -1962,7 +1962,8 @@
             "require_password_change": "Hat eine Passwortänderung verlangt",
             "cancel_password_change": "Hat eine Passwortänderung aufgehoben",
             "inactive_disabled": "Wegen Inaktivität deaktiviert",
-            "inactive_deleted": "Wegen Inaktivität gelöscht"
+            "inactive_deleted": "Wegen Inaktivität gelöscht",
+            "inactive_kept": "Nach Inaktivitätswarnung behalten"
           },
           "oauth_client": {
             "create": "OAuth-Client registriert",
@@ -3338,8 +3339,8 @@
         "disable": "Das {brand}-Konto {email} wurde lange nicht genutzt. Es wird am {date} deaktiviert und kann sich dann nicht mehr anmelden.",
         "delete": "Das {brand}-Konto {email} wurde lange nicht genutzt. Es wird am {date} mit allem Verknüpften gelöscht."
       },
-      "keep": "Um es zu behalten, melden Sie sich vorher an. Sonst ist nichts zu tun.",
-      "button": "Anmelden und Konto behalten",
+      "keep": "Um es zu behalten, nutzen Sie die Schaltfläche unten oder melden Sie sich bis dahin an. Mehr ist nicht zu tun.",
+      "button": "Mein Konto behalten",
       "footnote": "Sie erhalten diese E-Mail, weil lange ungenutzte Konten bei diesem Dienst geschlossen werden."
     }
   },
@@ -3376,6 +3377,18 @@
     "doneBody": "Ihr Konto wurde überall abgemeldet. Öffnen Sie die soeben gesendete E-Mail, um ein neues Passwort festzulegen. Wenn Sie die Zwei-Faktor-Authentifizierung nutzen, prüfen Sie, ob Ihre Authenticator-App und Passkeys noch Ihnen gehören.",
     "errors": {
       "invalid": "Dieser Link ist abgelaufen oder wurde bereits verwendet. Setzen Sie Ihr Passwort sicherheitshalber über die Anmeldeseite zurück.",
+      "failed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+    }
+  },
+  "keepAccount": {
+    "title": "Konto behalten",
+    "description": "Bestätigen Sie, dass Sie dieses Konto noch nutzen, dann wird es nicht geschlossen. Sie müssen sich nicht anmelden.",
+    "confirm": "Mein Konto behalten",
+    "toSignIn": "Zur Anmeldung",
+    "doneTitle": "Ihr Konto bleibt bestehen",
+    "doneBody": "Es gilt ab heute als genutzt. Wird es wieder lange nicht genutzt, schreiben wir Ihnen, bevor etwas passiert.",
+    "errors": {
+      "invalid": "Dieser Link ist abgelaufen oder wurde bereits verwendet. Melden Sie sich an, um Ihr Konto zu behalten.",
       "failed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
     }
   },

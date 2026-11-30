@@ -1962,7 +1962,8 @@
             "require_password_change": "Ha richiesto un cambio di password",
             "cancel_password_change": "Ha annullato un cambio di password",
             "inactive_disabled": "Disattivato per inattività",
-            "inactive_deleted": "Eliminato per inattività"
+            "inactive_deleted": "Eliminato per inattività",
+            "inactive_kept": "Mantenuto dopo un avviso di inattività"
           },
           "oauth_client": {
             "create": "Client OAuth registrato",
@@ -3338,8 +3339,8 @@
         "disable": "L’account {brand} {email} non viene usato da molto tempo. Verrà disattivato il {date} e non potrà più accedere.",
         "delete": "L’account {brand} {email} non viene usato da molto tempo. Verrà eliminato il {date}, con tutto ciò che vi è collegato."
       },
-      "keep": "Per mantenerlo, accedi prima di allora. Non c’è altro da fare.",
-      "button": "Accedi per mantenere l’account",
+      "keep": "Per mantenerlo, usa il pulsante qui sotto o accedi entro quella data. Non c'è altro da fare.",
+      "button": "Mantieni il mio account",
       "footnote": "Ricevi questa email perché gli account inutilizzati da molto tempo vengono chiusi su questo servizio."
     }
   },
@@ -3376,6 +3377,18 @@
     "doneBody": "Il tuo account è stato disconnesso ovunque. Apri l’email che ti abbiamo appena inviato per scegliere una nuova password. Se usi l’autenticazione a due fattori, verifica che la tua app di autenticazione e le passkey siano ancora tue.",
     "errors": {
       "invalid": "Questo link è scaduto o è già stato usato. Per sicurezza, reimposta la password dalla pagina di accesso.",
+      "failed": "Qualcosa è andato storto. Riprova."
+    }
+  },
+  "keepAccount": {
+    "title": "Mantieni il tuo account",
+    "description": "Conferma che usi ancora questo account e non verrà chiuso. Non serve accedere.",
+    "confirm": "Mantieni il mio account",
+    "toSignIn": "Vai all'accesso",
+    "doneTitle": "Il tuo account è mantenuto",
+    "doneBody": "Conta come usato da oggi. Se resterà di nuovo a lungo inutilizzato, ti scriveremo prima di fare qualsiasi cosa.",
+    "errors": {
+      "invalid": "Questo link è scaduto o è già stato usato. Accedi per mantenere il tuo account.",
       "failed": "Qualcosa è andato storto. Riprova."
     }
   },

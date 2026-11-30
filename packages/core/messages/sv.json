@@ -1962,7 +1962,8 @@
             "require_password_change": "Krävde ett lösenordsbyte",
             "cancel_password_change": "Avbröt ett lösenordsbyte",
             "inactive_disabled": "Inaktiverat efter inaktivitet",
-            "inactive_deleted": "Raderat efter inaktivitet"
+            "inactive_deleted": "Raderat efter inaktivitet",
+            "inactive_kept": "Behållet efter inaktivitetsvarning"
           },
           "oauth_client": {
             "create": "Registrerade OAuth-klient",
@@ -3338,8 +3339,8 @@
         "disable": "{brand}-kontot {email} har inte använts på länge. Det inaktiveras den {date} och kan sedan inte logga in.",
         "delete": "{brand}-kontot {email} har inte använts på länge. Det raderas den {date} med allt som hör till det."
       },
-      "keep": "Logga in innan dess för att behålla det. Inget annat behövs.",
-      "button": "Logga in och behåll mitt konto",
+      "keep": "Behåll det genom att använda knappen nedan eller logga in före dess. Mer behöver du inte göra.",
+      "button": "Behåll mitt konto",
       "footnote": "Du får det här meddelandet eftersom konton som inte använts på länge stängs på den här tjänsten."
     }
   },
@@ -3376,6 +3377,18 @@
     "doneBody": "Ditt konto loggades ut överallt. Öppna mejlet vi just skickade för att välja ett nytt lösenord. Om du använder tvåfaktorsautentisering, kontrollera att din autentiseringsapp och dina nycklar fortfarande är dina.",
     "errors": {
       "invalid": "Länken har gått ut eller har redan använts. Återställ för säkerhets skull lösenordet från inloggningssidan.",
+      "failed": "Något gick fel. Försök igen."
+    }
+  },
+  "keepAccount": {
+    "title": "Behåll ditt konto",
+    "description": "Bekräfta att du fortfarande använder kontot så stängs det inte. Du behöver inte logga in.",
+    "confirm": "Behåll mitt konto",
+    "toSignIn": "Till inloggningen",
+    "doneTitle": "Ditt konto finns kvar",
+    "doneBody": "Det räknas som använt från i dag. Om det åter står oanvänt länge mejlar vi dig innan något händer.",
+    "errors": {
+      "invalid": "Länken har gått ut eller redan använts. Logga in för att behålla ditt konto.",
       "failed": "Något gick fel. Försök igen."
     }
   },

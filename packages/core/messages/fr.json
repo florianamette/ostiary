@@ -1962,7 +1962,8 @@
             "require_password_change": "A exigé un changement de mot de passe",
             "cancel_password_change": "A annulé un changement de mot de passe",
             "inactive_disabled": "Désactivé après inactivité",
-            "inactive_deleted": "Supprimé après inactivité"
+            "inactive_deleted": "Supprimé après inactivité",
+            "inactive_kept": "Conservé après un avertissement d’inactivité"
           },
           "oauth_client": {
             "create": "Client OAuth enregistré",
@@ -3338,8 +3339,8 @@
         "disable": "Le compte {brand} {email} n’a pas été utilisé depuis longtemps. Il sera désactivé le {date} et ne pourra plus se connecter.",
         "delete": "Le compte {brand} {email} n’a pas été utilisé depuis longtemps. Il sera supprimé le {date}, avec tout ce qui y est lié."
       },
-      "keep": "Pour le conserver, connectez-vous d’ici là. Rien d’autre à faire.",
-      "button": "Me connecter pour garder mon compte",
+      "keep": "Pour le conserver, utilisez le bouton ci-dessous ou connectez-vous d’ici là. Rien d’autre à faire.",
+      "button": "Conserver mon compte",
       "footnote": "Vous recevez cet e-mail car les comptes inutilisés depuis longtemps sont fermés sur ce service."
     }
   },
@@ -3376,6 +3377,18 @@
     "doneBody": "Votre compte a été déconnecté partout. Ouvrez l’e-mail que nous venons d’envoyer pour choisir un nouveau mot de passe. Si vous utilisez la double authentification, vérifiez que votre application d’authentification et vos clés d’accès vous appartiennent toujours.",
     "errors": {
       "invalid": "Ce lien a expiré ou a déjà été utilisé. Par précaution, réinitialisez votre mot de passe depuis la page de connexion.",
+      "failed": "Une erreur s’est produite. Réessayez."
+    }
+  },
+  "keepAccount": {
+    "title": "Conserver votre compte",
+    "description": "Confirmez que vous utilisez encore ce compte, et il ne sera pas fermé. Inutile de vous connecter.",
+    "confirm": "Conserver mon compte",
+    "toSignIn": "Aller à la connexion",
+    "doneTitle": "Votre compte est conservé",
+    "doneBody": "Il compte comme utilisé à partir d’aujourd’hui. S’il reste de nouveau longtemps inutilisé, nous vous écrirons avant toute action.",
+    "errors": {
+      "invalid": "Ce lien a expiré ou a déjà été utilisé. Connectez-vous pour conserver votre compte.",
       "failed": "Une erreur s’est produite. Réessayez."
     }
   },

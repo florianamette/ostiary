@@ -1962,7 +1962,8 @@
             "require_password_change": "Vaati salasanan vaihdon",
             "cancel_password_change": "Perui salasanan vaihdon",
             "inactive_disabled": "Poistettu käytöstä passiivisuuden vuoksi",
-            "inactive_deleted": "Poistettu passiivisuuden vuoksi"
+            "inactive_deleted": "Poistettu passiivisuuden vuoksi",
+            "inactive_kept": "Säilytetty passiivisuusvaroituksen jälkeen"
           },
           "oauth_client": {
             "create": "Rekisteröi OAuth-asiakkaan",
@@ -3338,8 +3339,8 @@
         "disable": "{brand}-tiliä {email} ei ole käytetty pitkään aikaan. Se poistetaan käytöstä {date}, eikä sillä voi sen jälkeen kirjautua.",
         "delete": "{brand}-tiliä {email} ei ole käytetty pitkään aikaan. Se poistetaan {date} kaikkine siihen liittyvine tietoineen."
       },
-      "keep": "Säilyttääksesi sen kirjaudu sisään ennen sitä. Muuta ei tarvitse tehdä.",
-      "button": "Kirjaudu ja säilytä tilini",
+      "keep": "Säilytä se alla olevalla painikkeella tai kirjautumalla ennen sitä. Muuta ei tarvitse tehdä.",
+      "button": "Säilytä tilini",
       "footnote": "Saat tämän viestin, koska pitkään käyttämättömät tilit suljetaan tässä palvelussa."
     }
   },
@@ -3376,6 +3377,18 @@
     "doneBody": "Tilisi kirjattiin ulos kaikkialta. Avaa juuri lähettämämme viesti ja valitse uusi salasana. Jos käytät kaksivaiheista tunnistautumista, tarkista, että todennussovellus ja pääsyavaimet ovat yhä sinun.",
     "errors": {
       "invalid": "Linkki on vanhentunut tai jo käytetty. Nollaa varmuuden vuoksi salasanasi kirjautumissivulta.",
+      "failed": "Jokin meni pieleen. Yritä uudelleen."
+    }
+  },
+  "keepAccount": {
+    "title": "Säilytä tilisi",
+    "description": "Vahvista, että käytät tiliä yhä, niin sitä ei suljeta. Sinun ei tarvitse kirjautua.",
+    "confirm": "Säilytä tilini",
+    "toSignIn": "Siirry kirjautumaan",
+    "doneTitle": "Tilisi säilytetään",
+    "doneBody": "Se lasketaan käytetyksi tästä päivästä. Jos se on taas pitkään käyttämättä, lähetämme sinulle sähköpostia ennen kuin mitään tapahtuu.",
+    "errors": {
+      "invalid": "Linkki on vanhentunut tai jo käytetty. Kirjaudu sisään säilyttääksesi tilisi.",
       "failed": "Jokin meni pieleen. Yritä uudelleen."
     }
   },

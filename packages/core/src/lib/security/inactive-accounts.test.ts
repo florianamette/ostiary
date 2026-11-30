@@ -33,7 +33,14 @@ import { writeAppSetting } from "@ostiary/core/lib/app-settings";
 import { createAuth } from "@ostiary/core/lib/auth-factory";
 import { DEFAULT_AUTH_POLICY } from "@ostiary/core/lib/auth-policy-options";
 import { userUpdateEvents } from "@ostiary/core/lib/webhooks/events";
-import { INACTIVE_REASON, noteSignIn, sweepInactiveAccounts, type InactiveAccountsContext } from "@ostiary/core/lib/security/inactive-accounts";
+import {
+    INACTIVE_REASON,
+    keepAccount,
+    keepAccountTokenValid,
+    noteSignIn,
+    sweepInactiveAccounts,
+    type InactiveAccountsContext,
+} from "@ostiary/core/lib/security/inactive-accounts";
 
 const { db } = dbModule;
 const pglite = (dbModule as unknown as { client: PGlite }).client;
@@ -105,7 +112,7 @@ describe("inactive accounts", () => {
         });
 
         expect(await sweepInactiveAccounts(ctx, NOW)).toEqual({ warned: 1, disabled: 0, deleted: 0 });
-        expect(emails).toEqual([expect.objectContaining({ email: `${idle}@example.test`, action: "disable", url: "http://localhost:3000/en/login" })]);
+        expect(emails).toEqual([expect.objectContaining({ email: `${idle}@example.test`, action: "disable", url: expect.stringMatching(/^http:\/\/localhost:3000\/en\/keep-account\?token=[\w-]{43}$/) })]);
         // Overdue already: the person still gets the full notice.
         expect(emails[0]!.on.getTime()).toBe(NOW.getTime() + 14 * DAY);
 
@@ -131,6 +138,28 @@ describe("inactive accounts", () => {
         await noteSignIn(id, null, new Date(NOW.getTime() + 2 * DAY));
         expect(await sweepInactiveAccounts(ctx, new Date(NOW.getTime() + 20 * DAY))).toEqual({ warned: 0, disabled: 0, deleted: 0 });
         expect(await userRow(id)).toBeDefined();
+    });
+
+    it("keeps the account from the email's link, once, until the account would be closed", async () => {
+        await policy(180, "delete");
+        const id = await account({ createdDaysAgo: 500 });
+        await sweepInactiveAccounts(ctx, NOW);
+        const token = new URL(emails[0]!.url).searchParams.get("token")!;
+        expect(await keepAccountTokenValid(token, NOW)).toBe(true);
+        // Not past the day the account would have been closed.
+        expect(await keepAccountTokenValid(token, new Date(NOW.getTime() + 15 * DAY))).toBe(false);
+
+        expect(await keepAccount(token, "203.0.113.9", new Date(NOW.getTime() + DAY))).toBe(true);
+        expect(await keepAccount(token, null, new Date(NOW.getTime() + DAY))).toBe(false);
+        expect(await keepAccount("x".repeat(43), null, NOW)).toBe(false);
+        expect(await sweepInactiveAccounts(ctx, new Date(NOW.getTime() + 20 * DAY))).toEqual({ warned: 0, disabled: 0, deleted: 0 });
+        expect(await userRow(id)).toBeDefined();
+        const [audit] = await db.select().from(schema.auditLog).where(eq(schema.auditLog.action, "user.inactive_kept"));
+        expect(audit).toMatchObject({ targetId: id, targetLabel: `${id}@example.test`, ipAddress: "203.0.113.9" });
+
+        // A stretch of inactivity later, a new warning comes with a new link.
+        expect(await sweepInactiveAccounts(ctx, new Date(NOW.getTime() + 200 * DAY))).toEqual({ warned: 1, disabled: 0, deleted: 0 });
+        expect(emails[1]!.url).not.toBe(emails[0]!.url);
     });
 
     it("deletes when asked to, with the account's data", async () => {

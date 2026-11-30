@@ -1962,7 +1962,8 @@
             "require_password_change": "Vyžádal změnu hesla",
             "cancel_password_change": "Zrušil změnu hesla",
             "inactive_disabled": "Deaktivováno kvůli neaktivitě",
-            "inactive_deleted": "Smazáno kvůli neaktivitě"
+            "inactive_deleted": "Smazáno kvůli neaktivitě",
+            "inactive_kept": "Zachován po upozornění na neaktivitu"
           },
           "oauth_client": {
             "create": "Registrace klienta OAuth",
@@ -3338,8 +3339,8 @@
         "disable": "Účet {brand} {email} se dlouho nepoužíval. {date} bude deaktivován a nebude se moci přihlásit.",
         "delete": "Účet {brand} {email} se dlouho nepoužíval. {date} bude smazán se vším, co k němu patří."
       },
-      "keep": "Chcete-li ho zachovat, přihlaste se do té doby. Nic dalšího není potřeba.",
-      "button": "Přihlásit se a zachovat účet",
+      "keep": "Chcete-li ho zachovat, použijte tlačítko níže nebo se do té doby přihlaste. Nic dalšího není třeba.",
+      "button": "Zachovat můj účet",
       "footnote": "Tento e-mail dostáváte, protože dlouho nepoužívané účty se v této službě ruší."
     }
   },
@@ -3376,6 +3377,18 @@
     "doneBody": "Váš účet byl všude odhlášen. Otevřete e-mail, který jsme právě poslali, a nastavte nové heslo. Pokud používáte dvoufázové ověření, zkontrolujte, že ověřovací aplikace a přístupové klíče jsou stále vaše.",
     "errors": {
       "invalid": "Platnost odkazu vypršela nebo už byl použit. Pro jistotu si obnovte heslo na přihlašovací stránce.",
+      "failed": "Něco se pokazilo. Zkuste to znovu."
+    }
+  },
+  "keepAccount": {
+    "title": "Zachovat účet",
+    "description": "Potvrďte, že účet stále používáte, a nebude zrušen. Nemusíte se přihlašovat.",
+    "confirm": "Zachovat můj účet",
+    "toSignIn": "Přejít na přihlášení",
+    "doneTitle": "Váš účet zůstává",
+    "doneBody": "Od dneška se počítá jako používaný. Pokud bude znovu dlouho nepoužívaný, napíšeme vám dřív, než se cokoli stane.",
+    "errors": {
+      "invalid": "Platnost odkazu vypršela nebo už byl použit. Přihlaste se, abyste účet zachovali.",
       "failed": "Něco se pokazilo. Zkuste to znovu."
     }
   },

@@ -1962,7 +1962,8 @@
             "require_password_change": "要求更改密码",
             "cancel_password_change": "取消了密码更改要求",
             "inactive_disabled": "因不活跃被停用",
-            "inactive_deleted": "因不活跃被删除"
+            "inactive_deleted": "因不活跃被删除",
+            "inactive_kept": "在不活跃警告后保留"
           },
           "oauth_client": {
             "create": "注册了 OAuth 客户端",
@@ -3338,8 +3339,8 @@
         "disable": "{brand} 账户 {email} 已长时间未使用。它将于 {date} 停用，之后无法登录。",
         "delete": "{brand} 账户 {email} 已长时间未使用。它将于 {date} 连同所有相关内容一起删除。"
       },
-      "keep": "如需保留，请在此之前登录。无需其他操作。",
-      "button": "登录并保留我的账户",
+      "keep": "如需保留，请使用下方按钮，或在此日期前登录。无需其他操作。",
+      "button": "保留我的账户",
       "footnote": "你收到此邮件是因为本服务会关闭长时间未使用的账户。"
     }
   },
@@ -3376,6 +3377,18 @@
     "doneBody": "你的账户已在所有地方退出登录。打开我们刚发送的邮件来设置新密码。如果你使用双重验证，请确认你的身份验证器和通行密钥仍归你所有。",
     "errors": {
       "invalid": "此链接已过期或已被使用。为安全起见，请在登录页面重置密码。",
+      "failed": "出了点问题，请重试。"
+    }
+  },
+  "keepAccount": {
+    "title": "保留你的账户",
+    "description": "确认你仍在使用此账户，它就不会被关闭。无需登录。",
+    "confirm": "保留我的账户",
+    "toSignIn": "前往登录",
+    "doneTitle": "你的账户已保留",
+    "doneBody": "从今天起视为已使用。如果再次长期未使用，我们会在采取任何操作前给你发邮件。",
+    "errors": {
+      "invalid": "此链接已过期或已被使用。请登录以保留你的账户。",
       "failed": "出了点问题，请重试。"
     }
   },
