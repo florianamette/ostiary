@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { KeyRoundIcon, PlusIcon, Trash2Icon } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 
 import { Badge } from "@ostiary/core/components/ui/badge";
 import { Button } from "@ostiary/core/components/ui/button";
@@ -29,9 +29,10 @@ import {
 } from "@/lib/api-keys-actions";
 import { useAuthAction } from "@/lib/use-auth-action";
 
-function formatDate(value: string | null, locale: string): string | null {
+/** In the app's time zone, like the other dashboard dates. */
+function formatDate(value: string | null, format: ReturnType<typeof useFormatter>): string | null {
   if (!value) return null;
-  return new Date(value).toLocaleDateString(locale, { dateStyle: "medium" });
+  return format.dateTime(new Date(value), { dateStyle: "medium" });
 }
 
 type NewKeyInput = { name: string; api: string; scopes: string[]; expiresInDays: number };
@@ -243,7 +244,7 @@ function ApiKeyItem({
   onRevoke: () => void;
 }) {
   const t = useTranslations("dashboard.apiKeys");
-  const locale = useLocale();
+  const format = useFormatter();
   const expired = key.expiresAt !== null && now !== null && new Date(key.expiresAt).getTime() <= now.getTime();
   return (
     <li className="flex flex-col gap-3 rounded-lg border border-border/80 p-4 sm:flex-row sm:items-start sm:justify-between">
@@ -271,7 +272,7 @@ function ApiKeyItem({
           ))}
         </p>
         <p className="text-xs text-muted-foreground">
-          {t("createdOn", { date: formatDate(key.createdAt, locale) ?? "" })}
+          {t("createdOn", { date: formatDate(key.createdAt, format) ?? "" })}
           {key.createdBy !== undefined ? (
             <>
               {" · "}
@@ -280,12 +281,12 @@ function ApiKeyItem({
           ) : null}
           {" · "}
           {key.lastUsedAt
-            ? t("lastUsedOn", { date: formatDate(key.lastUsedAt, locale) ?? "" })
+            ? t("lastUsedOn", { date: formatDate(key.lastUsedAt, format) ?? "" })
             : t("neverUsed")}
           {key.expiresAt ? (
             <>
               {" · "}
-              {t("expiresOn", { date: formatDate(key.expiresAt, locale) ?? "" })}
+              {t("expiresOn", { date: formatDate(key.expiresAt, format) ?? "" })}
             </>
           ) : null}
         </p>

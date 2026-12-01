@@ -2,11 +2,9 @@
 
 import * as React from "react";
 import { Pencil, Trash2 } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
-import { getHtmlLang } from "@ostiary/core/i18n/locale-html";
-import type { AppLocale } from "@ostiary/core/i18n/routing";
 import { Button } from "@ostiary/core/components/ui/button";
 import { FieldDescription } from "@ostiary/core/components/ui/field";
 import { Input } from "@ostiary/core/components/ui/input";
@@ -63,6 +61,7 @@ async function listPasskeys(): Promise<PasskeyRow[]> {
 export function DashboardPasskeysSection() {
   const t = useTranslations("dashboard.passkeys");
   const locale = useLocale();
+  const format = useFormatter();
   const passkeys = useAsyncResource(listPasskeys);
   const rows = passkeys.data ?? [];
   const { pending, run } = useAuthAction<`add:${Attachment}` | `delete:${string}` | "rename">();
@@ -223,10 +222,7 @@ export function DashboardPasskeysSection() {
                     {row.deviceType || t("none")}
                   </TableCell>
                   <TableCell className="hidden align-top text-sm text-muted-foreground md:table-cell">
-                    {row.createdAt.toLocaleString(getHtmlLang(locale as AppLocale), {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                    })}
+                    {format.dateTime(row.createdAt, { dateStyle: "medium", timeStyle: "short" })}
                   </TableCell>
                   <TableCell className="text-right align-top">
                     {editingId === row.id ? null : (

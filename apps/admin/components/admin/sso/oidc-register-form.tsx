@@ -105,7 +105,8 @@ export function OidcRegisterForm({
             <FieldLabel htmlFor="sso-organization">{t("organization")}</FieldLabel>
             <OrganizationSelect id="sso-organization" value={organizationId} onChange={setOrganizationId} organizations={organizations} disabled={submitting} />
           </Field>
-          <Field>
+          {/* Stays in view while the form scrolls in its dialog, like Register application's footer. */}
+          <Field className="sticky -bottom-6 z-10 -mx-6 -mb-6 rounded-b-xl border-t bg-background px-6 py-4">
             <Button type="submit" disabled={submitting}>
               {submitting ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
               {submitting ? t("registering") : t("register")}

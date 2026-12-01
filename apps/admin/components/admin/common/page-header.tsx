@@ -1,6 +1,8 @@
 import { ChevronLeftIcon } from "lucide-react";
 import type { useFormatter } from "next-intl";
 
+import { APP_TIME_ZONE } from "@ostiary/core/i18n/constants";
+
 import { Link } from "@/i18n/navigation";
 
 /** Title block shared by admin pages; `back` adds a link to the parent list. */
@@ -41,12 +43,19 @@ export function PageHeader({
   );
 }
 
-/** Compact date-time for admin tables. */
-export function formatDateTime(value: Date | string | null | undefined, locale: string) {
+/**
+ * Compact date-time for admin tables, in the app's time zone like next-intl's formatter. Client
+ * components pass `useTimeZone()`: the browser does not see the server's TZ.
+ */
+export function formatDateTime(
+  value: Date | string | null | undefined,
+  locale: string,
+  timeZone: string = APP_TIME_ZONE
+) {
   if (!value) return "-";
   const d = typeof value === "string" ? new Date(value) : value;
   if (Number.isNaN(d.getTime())) return "-";
-  return d.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" });
+  return d.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short", timeZone });
 }
 
 /** Short date (e.g. "Mar 4, 2026") for admin tables, with next-intl's formatter. */
