@@ -123,6 +123,7 @@ export function LoginForm({
   const [needsVerification, setNeedsVerification] = useState(false);
   // "Email me a sign-in code" replaces the card until the user goes back to their password.
   const [mode, setMode] = useState<"password" | "code" | "phone">("password");
+  const [signInError, setSignInError] = useState<string | null>(null);
   const captcha = useCaptcha(captchaConfig);
 
   useEffect(() => {
@@ -151,14 +152,16 @@ export function LoginForm({
       setNeedsVerification(true);
       return;
     }
-    toast.error(captcha.errorMessage(code) ?? errorMessage(ctx.error, t("errors.signInFailed")));
+    // In the form, by the button, rather than in a toast that fades: it stays until the next try.
+    setSignInError(captcha.errorMessage(code) ?? errorMessage(ctx.error, t("errors.signInFailed")));
   }
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmed = loginIdentifier.trim();
+    setSignInError(null);
     if (!trimmed) {
-      toast.error(t("errors.signInFailed"));
+      setSignInError(t("errors.signInFailed"));
       return;
     }
     const headers = captcha.headers();
@@ -302,11 +305,18 @@ export function LoginForm({
                   autoComplete="current-password webauthn"
                   required
                   value={password}
+                  aria-invalid={signInError ? true : undefined}
+                  aria-describedby={signInError ? "sign-in-error" : undefined}
                   disabled={isSubmitting}
                   onChange={(e) => setPassword(e.target.value)}
                 />
               </Field>
               {captcha.widget}
+              {signInError ? (
+                <p id="sign-in-error" className="text-sm text-destructive" role="alert">
+                  {signInError}
+                </p>
+              ) : null}
               <Field>
                 <Button type="submit" loading={isSubmitting} disabled={passkeySubmitting} className="w-full sm:w-auto">
                   {isSubmitting ? t("submitting") : t("submit")}
