@@ -11,7 +11,7 @@ export function OverviewStatsSection({ counts }: { counts?: OverviewCounts }) {
   const t = useTranslations("admin.pages.overview.stats");
   const format = useFormatter();
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5" aria-busy={!counts}>
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-5" aria-busy={!counts}>
       {STATS.map((key) => (
         <OverviewStatCard
           key={key}

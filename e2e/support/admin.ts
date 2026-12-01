@@ -17,10 +17,13 @@ export function newApi(prefix = "api"): TestApi {
 /** Registers an API from the admin console's APIs page. */
 export async function registerApi(page: Page, api: TestApi) {
   await page.goto("/en/apis");
-  await page.getByRole("textbox", { name: "Identifier" }).fill(api.identifier);
-  await page.getByRole("textbox", { name: "Name" }).fill(api.name);
-  await page.getByRole("textbox", { name: "Scopes" }).fill(api.scopes.join(" "));
+  // The form is in a dialog, opened from the list's header.
   await page.getByRole("button", { name: "Register API" }).click();
+  const dialog = page.getByRole("dialog", { name: "Register an API" });
+  await dialog.getByRole("textbox", { name: "Identifier" }).fill(api.identifier);
+  await dialog.getByRole("textbox", { name: "Name" }).fill(api.name);
+  await dialog.getByRole("textbox", { name: "Scopes" }).fill(api.scopes.join(" "));
+  await dialog.getByRole("button", { name: "Register API" }).click();
   await expect(page.getByText("API registered")).toBeVisible();
   // The list refreshes in the background (router.refresh); a reload does not depend on its timing.
   await page.reload();

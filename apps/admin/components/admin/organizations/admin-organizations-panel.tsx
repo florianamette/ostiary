@@ -8,13 +8,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { Button } from "@ostiary/core/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@ostiary/core/components/ui/card";
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@ostiary/core/components/ui/card";
 import { Field, FieldLabel } from "@ostiary/core/components/ui/field";
 import { Input } from "@ostiary/core/components/ui/input";
 import {
@@ -24,6 +18,7 @@ import {
 import { deleteOrganization } from "@/app/[locale]/(console)/organizations/actions";
 import { ListPagination, UrlListSearch } from "@/components/admin/common/admin-table";
 import { ConfirmRemoveDialog } from "@/components/admin/common/confirm-remove-dialog";
+import { CreateDialog } from "@/components/admin/common/create-dialog";
 import { useAdminAction } from "@/components/admin/common/use-admin-action";
 import { authClient } from "@/lib/auth-client";
 
@@ -49,11 +44,13 @@ export function AdminOrganizationsPanel({
   const [name, setName] = React.useState("");
   const [slug, setSlug] = React.useState("");
   const [pendingDelete, setPendingDelete] = React.useState<OrgRow | null>(null);
+  const [createOpen, setCreateOpen] = React.useState(false);
 
   const remove = useAdminAction(() => setPendingDelete(null));
   const create = useAdminAction(() => {
     setName("");
     setSlug("");
+    setCreateOpen(false);
   });
   const creating = create.busy;
 
@@ -91,43 +88,44 @@ export function AdminOrganizationsPanel({
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
-      <Card className="border-border/80 shadow-sm">
-        <CardHeader>
-          <CardTitle>{t("createTitle")}</CardTitle>
-          <CardDescription>{t("createHint")}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleCreate} className="space-y-4">
-            <Field>
-              <FieldLabel htmlFor="admin-org-name">{t("orgName")}</FieldLabel>
-              <Input
-                id="admin-org-name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                disabled={creating}
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="admin-org-slug">{t("orgSlug")}</FieldLabel>
-              <Input
-                id="admin-org-slug"
-                value={slug}
-                onChange={(e) => setSlug(e.target.value)}
-                disabled={creating}
-                autoComplete="off"
-              />
-            </Field>
-            <Button type="submit" loading={creating}>
-              {creating ? t("creating") : t("create")}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-
+    <div className="space-y-6">
       <Card className="border-border/80 shadow-sm">
         <CardHeader>
           <CardTitle>{t("allOrganizations")}</CardTitle>
+          <CardAction>
+            <CreateDialog
+              label={t("create")}
+              title={t("createTitle")}
+              description={t("createHint")}
+              open={createOpen}
+              onOpenChange={setCreateOpen}
+            >
+              <form onSubmit={handleCreate} className="space-y-4">
+                <Field>
+                  <FieldLabel htmlFor="admin-org-name">{t("orgName")}</FieldLabel>
+                  <Input
+                    id="admin-org-name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    disabled={creating}
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="admin-org-slug">{t("orgSlug")}</FieldLabel>
+                  <Input
+                    id="admin-org-slug"
+                    value={slug}
+                    onChange={(e) => setSlug(e.target.value)}
+                    disabled={creating}
+                    autoComplete="off"
+                  />
+                </Field>
+                <Button type="submit" loading={creating}>
+                  {creating ? t("creating") : t("create")}
+                </Button>
+              </form>
+            </CreateDialog>
+          </CardAction>
         </CardHeader>
         <CardContent className="space-y-4">
           <UrlListSearch placeholder={tList("searchPlaceholder")} label={tList("searchLabel")} />

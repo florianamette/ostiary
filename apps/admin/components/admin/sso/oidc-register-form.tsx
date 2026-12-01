@@ -11,10 +11,20 @@ import { Field, FieldDescription, FieldGroup, FieldLabel } from "@ostiary/core/c
 import { Input } from "@ostiary/core/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 import { updateSsoProvider } from "@/app/[locale]/(console)/sso/actions";
+import { CopyValue } from "@/components/admin/sso/admin-saml";
 import { NO_ORG, OrganizationSelect, type Org } from "@/components/admin/sso/organization-select";
 
 /** Registration form for an OIDC identity provider, with the callback URL to give it. */
-export function OidcRegisterForm({ callbackBase, organizations }: { callbackBase: string; organizations: Org[] }) {
+export function OidcRegisterForm({
+  callbackBase,
+  organizations,
+  onRegistered,
+}: {
+  callbackBase: string;
+  organizations: Org[];
+  /** After a successful registration (the dialog holding the form closes). */
+  onRegistered?: () => void;
+}) {
   const t = useTranslations("sso");
   const router = useRouter();
   const [providerId, setProviderId] = React.useState("");
@@ -55,6 +65,7 @@ export function OidcRegisterForm({ callbackBase, organizations }: { callbackBase
       setClientSecret("");
       setOrganizationId(NO_ORG);
       router.refresh();
+      onRegistered?.();
     } finally {
       setSubmitting(false);
     }
@@ -64,6 +75,8 @@ export function OidcRegisterForm({ callbackBase, organizations }: { callbackBase
 
   return (
     <>
+      {/* First: the identity provider needs it before it can give the client ID and secret. */}
+      <CopyValue label={t("callbackTitle")} value={callbackUrl} />
       <form onSubmit={handleRegister}>
         <FieldGroup>
           <Field>
@@ -100,10 +113,6 @@ export function OidcRegisterForm({ callbackBase, organizations }: { callbackBase
           </Field>
         </FieldGroup>
       </form>
-      <div className="rounded-md border border-border bg-muted/40 p-3 text-xs">
-        <p className="font-medium text-foreground">{t("callbackTitle")}</p>
-        <p className="mt-1 break-all font-mono text-muted-foreground">{callbackUrl}</p>
-      </div>
     </>
   );
 }
