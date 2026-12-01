@@ -46,11 +46,31 @@ function targetHref(type: string | null, id: string | null) {
   return null;
 }
 
+/** A value worth showing: not empty, not `false`, not an empty list or object. */
+function shown(value: unknown): boolean {
+  if (value === undefined || value === null || value === "" || value === false) return false;
+  if (Array.isArray(value)) return value.length > 0;
+  if (typeof value === "object") return Object.values(value as object).some(shown);
+  return true;
+}
+
+function formatValue(value: unknown): string {
+  if (Array.isArray(value)) return value.map(formatValue).join(", ");
+  if (value && typeof value === "object") {
+    return Object.entries(value as Record<string, unknown>)
+      .filter(([, v]) => shown(v))
+      .map(([k, v]) => `${k}=${formatValue(v)}`)
+      .join(", ");
+  }
+  return String(value);
+}
+
+/** The entry's details, readable: "rows: 2 · filters: role=admin" rather than raw JSON. */
 function formatMetadata(metadata: unknown) {
   if (!metadata || typeof metadata !== "object") return null;
   const parts = Object.entries(metadata as Record<string, unknown>)
-    .filter(([, v]) => v !== undefined && v !== null && v !== "")
-    .map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : String(v)}`);
+    .filter(([, v]) => shown(v))
+    .map(([k, v]) => (v === true ? k : `${k}: ${formatValue(v)}`));
   return parts.length ? parts.join(" · ") : null;
 }
 
