@@ -520,7 +520,8 @@ export function AdminRegisterOAuthClientDialog({
               ) : null}
             </FieldGroup>
             </MotionPanel>
-            <DialogFooter>
+            {/* Stays in view while the long form scrolls, so the buttons are always reachable. */}
+            <DialogFooter className="sticky -bottom-6 -mx-6 -mb-6 rounded-b-xl border-t bg-background px-6 py-4">
               <Button
                 type="button"
                 variant="outline"

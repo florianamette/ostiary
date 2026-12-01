@@ -101,9 +101,12 @@ export function SamlSetupNotes({ ssoPageUrl }: { ssoPageUrl: string }) {
 export function SamlRegisterForm({
   authAppUrl,
   organizations,
+  onRegistered,
 }: {
   authAppUrl: string;
   organizations: Org[];
+  /** After a successful registration (the dialog holding the form closes). */
+  onRegistered?: () => void;
 }) {
   const t = useTranslations("sso");
   const ts = useTranslations("sso.saml");
@@ -139,6 +142,7 @@ export function SamlRegisterForm({
       setOrganizationId(NO_ORG);
       setIdp(EMPTY_IDP);
       router.refresh();
+      onRegistered?.();
     } catch {
       toast.error(t("registerError"));
     } finally {
@@ -150,6 +154,10 @@ export function SamlRegisterForm({
 
   return (
     <div className="space-y-4">
+      <div className="space-y-3 rounded-md border border-border bg-muted/40 p-3">
+        <p className="text-xs font-medium text-foreground">{ts("spTitle")}</p>
+        <SamlServiceProviderValues sp={sp} />
+      </div>
       <form onSubmit={handleSubmit}>
         <FieldGroup>
           <Field>
@@ -177,10 +185,6 @@ export function SamlRegisterForm({
           </Field>
         </FieldGroup>
       </form>
-      <div className="space-y-3 rounded-md border border-border bg-muted/40 p-3">
-        <p className="text-xs font-medium text-foreground">{ts("spTitle")}</p>
-        <SamlServiceProviderValues sp={sp} />
-      </div>
       <SamlSetupNotes ssoPageUrl={`${authAppUrl}/sso`} />
     </div>
   );

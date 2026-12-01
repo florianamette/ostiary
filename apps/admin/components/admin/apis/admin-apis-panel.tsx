@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@ostiary/core/components/ui/button";
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
@@ -17,6 +18,7 @@ import type { ApiAccess, TokenSettings } from "@ostiary/core/lib/oauth-resource-
 import { createApi } from "@/app/[locale]/(console)/apis/actions";
 import { ApiItem } from "@/components/admin/apis/api-item";
 import { CheckboxField } from "@/components/admin/common/choice-field";
+import { CreateDialog } from "@/components/admin/common/create-dialog";
 import { useAdminAction } from "@/components/admin/common/use-admin-action";
 
 export type ApiRow = {
@@ -56,7 +58,9 @@ export function AdminApisPanel({
   const [name, setName] = React.useState("");
   const [scopes, setScopes] = React.useState("");
   const [restrict, setRestrict] = React.useState(false);
+  const [createOpen, setCreateOpen] = React.useState(false);
   const { busy: submitting, run } = useAdminAction(() => {
+    setCreateOpen(false);
     setIdentifier("");
     setName("");
     setScopes("");
@@ -69,74 +73,73 @@ export function AdminApisPanel({
   }
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[2fr_3fr]">
-      <Card className="h-fit border-border/80 shadow-sm">
-        <CardHeader>
-          <CardTitle>{t("register.title")}</CardTitle>
-          <CardDescription>
-            {t.rich("register.description", {
-              param: "resource",
-              code: (chunks) => <code className="font-mono text-xs">{chunks}</code>,
-            })}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleRegister}>
-            <FieldGroup>
-              <Field>
-                <FieldLabel htmlFor="api-identifier">{t("register.identifier")}</FieldLabel>
-                <Input
-                  id="api-identifier"
-                  type="url"
-                  value={identifier}
-                  onChange={(e) => setIdentifier(e.target.value)}
-                  disabled={submitting}
-                  placeholder="https://api.example.com"
-                  required
-                />
-                <FieldDescription>{t("register.identifierHint")}</FieldDescription>
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="api-name">{tc("name")}</FieldLabel>
-                <Input id="api-name" value={name} onChange={(e) => setName(e.target.value)} disabled={submitting} placeholder={t("register.namePlaceholder")} />
-              </Field>
-              <Field>
-                <FieldLabel htmlFor="api-scopes">{t("register.scopes")}</FieldLabel>
-                <Input
-                  id="api-scopes"
-                  value={scopes}
-                  onChange={(e) => setScopes(e.target.value)}
-                  disabled={submitting}
-                  placeholder="orders:read orders:write"
-                />
-                <FieldDescription>{t("register.scopesHint", { grant: "client_credentials" })}</FieldDescription>
-              </Field>
-              <Field>
-                <CheckboxField
-                  id="api-restrict"
-                  checked={restrict}
-                  onChange={setRestrict}
-                  disabled={submitting}
-                  label={t("restrictLabel")}
-                  hint={t("restrictHint")}
-                />
-              </Field>
-              <Field>
-                <Button type="submit" loading={submitting}>
-                  {submitting ? t("register.submitting") : t("register.submit")}
-                </Button>
-              </Field>
-            </FieldGroup>
-          </form>
-        </CardContent>
-      </Card>
-
-      <Card className="h-fit border-border/80 shadow-sm">
+    <div className="space-y-6">
+      <Card className="border-border/80 shadow-sm">
         <CardHeader>
           <CardTitle>{t("title")}</CardTitle>
           <CardDescription>
             {t("list.description")}
           </CardDescription>
+          <CardAction>
+            <CreateDialog
+              label={t("register.submit")}
+              title={t("register.title")}
+              description={t.rich("register.description", {
+                param: "resource",
+                code: (chunks) => <code className="font-mono text-xs">{chunks}</code>,
+              })}
+              open={createOpen}
+              onOpenChange={setCreateOpen}
+            >
+              <form onSubmit={handleRegister}>
+                <FieldGroup>
+                  <Field>
+                    <FieldLabel htmlFor="api-identifier">{t("register.identifier")}</FieldLabel>
+                    <Input
+                      id="api-identifier"
+                      type="url"
+                      value={identifier}
+                      onChange={(e) => setIdentifier(e.target.value)}
+                      disabled={submitting}
+                      placeholder="https://api.example.com"
+                      required
+                    />
+                    <FieldDescription>{t("register.identifierHint")}</FieldDescription>
+                  </Field>
+                  <Field>
+                    <FieldLabel htmlFor="api-name">{tc("name")}</FieldLabel>
+                    <Input id="api-name" value={name} onChange={(e) => setName(e.target.value)} disabled={submitting} placeholder={t("register.namePlaceholder")} />
+                  </Field>
+                  <Field>
+                    <FieldLabel htmlFor="api-scopes">{t("register.scopes")}</FieldLabel>
+                    <Input
+                      id="api-scopes"
+                      value={scopes}
+                      onChange={(e) => setScopes(e.target.value)}
+                      disabled={submitting}
+                      placeholder="orders:read orders:write"
+                    />
+                    <FieldDescription>{t("register.scopesHint", { grant: "client_credentials" })}</FieldDescription>
+                  </Field>
+                  <Field>
+                    <CheckboxField
+                      id="api-restrict"
+                      checked={restrict}
+                      onChange={setRestrict}
+                      disabled={submitting}
+                      label={t("restrictLabel")}
+                      hint={t("restrictHint")}
+                    />
+                  </Field>
+                  <Field>
+                    <Button type="submit" loading={submitting}>
+                      {submitting ? t("register.submitting") : t("register.submit")}
+                    </Button>
+                  </Field>
+                </FieldGroup>
+              </form>
+            </CreateDialog>
+          </CardAction>
         </CardHeader>
         <CardContent className="space-y-4">
           {apis.length === 0 ? (
