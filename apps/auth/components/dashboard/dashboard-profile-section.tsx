@@ -142,6 +142,7 @@ export function DashboardProfileSection() {
                 onChange={(e) => setUsername(e.target.value)}
                 disabled={saving}
                 autoComplete="username"
+                placeholder="jane_doe"
               />
               <FieldDescription>{t("usernameHint")}</FieldDescription>
               {username.trim().length >= USERNAME_MIN_LENGTH &&
@@ -158,7 +159,7 @@ export function DashboardProfileSection() {
               ) : null}
             </Field>
             <Field>
-              <Button type="submit" loading={saving} disabled={!isDirty}>
+              <Button type="submit" loading={saving} disabled={!isDirty} className="w-fit">
                 {saving ? t("saving") : t("save")}
               </Button>
             </Field>
