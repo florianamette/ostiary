@@ -27,7 +27,10 @@ export function OAuthUsageCard({ usage, locale }: { usage: OAuthClientUsage[]; l
   const tc = useTranslations("admin.common");
   const unused = countUnusedClients(usage);
   return (
-    <Section title={t("title")} description={unused > 0 ? t("unused", { count: unused }) : t("allUsed")}>
+    <Section title={t("title")} description={
+        // With no application at all, the empty state says so; "every application was used" would not be true.
+        usage.length === 0 ? undefined : unused > 0 ? t("unused", { count: unused }) : t("allUsed")
+      }>
       {usage.length === 0 ? (
         <SectionEmpty>{t("empty")}</SectionEmpty>
       ) : (

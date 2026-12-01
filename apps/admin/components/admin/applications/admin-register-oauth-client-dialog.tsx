@@ -39,7 +39,6 @@ import {
   type ScopeOptions,
 } from "@/components/admin/applications/scope-picker";
 import { CheckboxField } from "@/components/admin/common/choice-field";
-import { ExternalLink } from "@/components/admin/common/external-link";
 import { asRecord, parseRedirectUris, routeError } from "@/lib/oauth-client-payload";
 
 /** The client ID and secret (null for a public client) in the create route's answer. */
@@ -274,14 +273,7 @@ export function AdminRegisterOAuthClientDialog({
             <DialogHeader>
               <DialogTitle>{t("title")}</DialogTitle>
               <DialogDescription>
-                {t.rich("description", {
-                  endpoint: "POST /api/admin/oauth-clients",
-                  field: "skip_consent",
-                  code: (c) => <code className="text-foreground">{c}</code>,
-                  link: (c) => (
-                    <ExternalLink href="https://better-auth.com/docs/plugins/oauth-provider#create-client">{c}</ExternalLink>
-                  ),
-                })}
+                {t("description")}
               </DialogDescription>
             </DialogHeader>
             <MotionPanel>
