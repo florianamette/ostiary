@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { RefreshCwIcon, Settings2Icon } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTimeZone, useTranslations } from "next-intl";
 
 import { Badge } from "@ostiary/core/components/ui/badge";
 import { Button } from "@ostiary/core/components/ui/button";
@@ -57,6 +57,7 @@ export function SigningKeysPanel({
 }) {
   const t = useTranslations("admin.pages.signingKeys");
   const locale = useLocale();
+  const timeZone = useTimeZone();
   const [editOpen, setEditOpen] = React.useState(false);
   const [rotateOpen, setRotateOpen] = React.useState(false);
   const rotating = settings.rotationIntervalDays > 0;
@@ -149,13 +150,13 @@ export function SigningKeysPanel({
                       {key.crv ? `${key.alg} (${key.crv})` : key.alg}
                     </TableCell>
                     <TableCell className="hidden whitespace-nowrap text-xs md:table-cell">
-                      {formatDateTime(key.createdAt, locale)}
+                      {formatDateTime(key.createdAt, locale, timeZone)}
                     </TableCell>
                     <TableCell className="hidden whitespace-nowrap text-xs lg:table-cell">
-                      {key.expiresAt ? formatDateTime(key.expiresAt, locale) : t("keys.noExpiry")}
+                      {key.expiresAt ? formatDateTime(key.expiresAt, locale, timeZone) : t("keys.noExpiry")}
                     </TableCell>
                     <TableCell className="hidden whitespace-nowrap pr-6 text-xs lg:table-cell">
-                      {key.unpublishedAt ? formatDateTime(key.unpublishedAt, locale) : t("keys.noExpiry")}
+                      {key.unpublishedAt ? formatDateTime(key.unpublishedAt, locale, timeZone) : t("keys.noExpiry")}
                     </TableCell>
                   </TableRow>
                 ))}

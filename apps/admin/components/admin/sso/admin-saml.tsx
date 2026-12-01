@@ -177,7 +177,8 @@ export function SamlRegisterForm({
             <FieldLabel htmlFor="saml-organization">{t("organization")}</FieldLabel>
             <OrganizationSelect id="saml-organization" value={organizationId} onChange={setOrganizationId} organizations={organizations} disabled={submitting} />
           </Field>
-          <Field>
+          {/* Stays in view while the form scrolls in its dialog; the setup notes follow it. */}
+          <Field className="sticky -bottom-6 z-10 -mx-6 border-t bg-background px-6 py-4">
             <Button type="submit" disabled={submitting}>
               {submitting ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
               {submitting ? t("registering") : t("register")}

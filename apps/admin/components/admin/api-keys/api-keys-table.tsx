@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useTranslations } from "next-intl";
+import { useTimeZone, useTranslations } from "next-intl";
 
 import { Badge } from "@ostiary/core/components/ui/badge";
 import { Button } from "@ostiary/core/components/ui/button";
@@ -47,6 +47,7 @@ export function ApiKeysTable({
 }) {
   const t = useTranslations("admin.pages.apiKeys.table");
   const tc = useTranslations("admin.common");
+  const timeZone = useTimeZone();
   const [pending, setPending] = React.useState<AdminApiKeyRow | null>(null);
   const { busy, run } = useAdminAction(() => setPending(null));
   // Read once: an expired badge does not need to flip while the page is open.
@@ -121,13 +122,13 @@ export function ApiKeysTable({
                     </div>
                   </TableCell>
                   <TableCell className="hidden whitespace-nowrap text-sm text-muted-foreground md:table-cell">
-                    {formatDateTime(row.createdAt, locale)}
+                    {formatDateTime(row.createdAt, locale, timeZone)}
                   </TableCell>
                   <TableCell className="hidden whitespace-nowrap text-sm text-muted-foreground md:table-cell">
-                    {row.lastUsedAt ? formatDateTime(row.lastUsedAt, locale) : tc("never")}
+                    {row.lastUsedAt ? formatDateTime(row.lastUsedAt, locale, timeZone) : tc("never")}
                   </TableCell>
                   <TableCell className="whitespace-nowrap text-sm">
-                    {expired ? <Badge variant="destructive">{t("expired")}</Badge> : formatDateTime(row.expiresAt, locale)}
+                    {expired ? <Badge variant="destructive">{t("expired")}</Badge> : formatDateTime(row.expiresAt, locale, timeZone)}
                   </TableCell>
                   <TableCell className="text-right">
                     <Button type="button" variant="ghost" size="sm" onClick={() => setPending(row)}>

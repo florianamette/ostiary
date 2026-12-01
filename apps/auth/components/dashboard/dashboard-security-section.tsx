@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { DashboardChangePasswordForm } from "@/components/dashboard/dashboard-change-password-form";
@@ -49,17 +49,6 @@ type SessionRow = {
   country?: string | null;
 };
 
-function formatWhen(d: Date, locale: string): string | null {
-  try {
-    return d.toLocaleString(locale, {
-      dateStyle: "medium",
-      timeStyle: "short",
-    });
-  } catch {
-    return null;
-  }
-}
-
 async function listSessions(): Promise<SessionRow[]> {
   const res = await authClient.listSessions();
   if (res.error) throw res.error;
@@ -94,6 +83,7 @@ export function DashboardSecuritySection({
   const t = useTranslations("dashboard.security");
   const tActivity = useTranslations("dashboard.activity");
   const locale = useLocale();
+  const format = useFormatter();
   /** "Chrome on macOS", as Recent activity names it. */
   const deviceName = (userAgent: string | null | undefined) => {
     const { browser, system } = describeUserAgent(userAgent ?? null);
@@ -101,8 +91,9 @@ export function DashboardSecuritySection({
     return browser || system || t("unknownDevice");
   };
   const when = (d: Date, key: "started" | "expires") => {
-    const date = formatWhen(d, getHtmlLang(locale as AppLocale));
-    return date ? t(`${key}At`, { date }) : t(key);
+    // The app's time zone, like Recent activity (next-intl's formatter), not the browser's.
+    if (Number.isNaN(d.getTime())) return t(key);
+    return t(`${key}At`, { date: format.dateTime(d, { dateStyle: "medium", timeStyle: "short" }) });
   };
   const { data: current } = useDashboardSession();
   const currentSessionId = current.session.id;
