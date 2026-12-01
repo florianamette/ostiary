@@ -74,6 +74,21 @@ export function DashboardShell({
     const active = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
     active?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [activeId]);
+  // The fade on the right only while more tabs are hidden there: at the end, the last tab
+  // (often the current one) would otherwise stay half faded.
+  const [moreRight, setMoreRight] = React.useState(true);
+  React.useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const update = () => setMoreRight(nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 1);
+    update();
+    nav.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      nav.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
 
   const tabs: { id: DashboardTab; label: string }[] = [
     { id: "overview", label: t("nav.overview") },
@@ -117,7 +132,10 @@ export function DashboardShell({
           {/* The fade on the right says the tabs go on when they overflow (phones). */}
           <ul
             ref={navRef}
-            className="mx-auto flex max-w-4xl gap-1 overflow-x-auto px-2 pr-8 text-sm [mask-image:linear-gradient(to_right,black_calc(100%-2.5rem),transparent)] [scrollbar-width:none] md:px-4 md:[mask-image:none] [&::-webkit-scrollbar]:hidden"
+            className={cn(
+              "mx-auto flex max-w-4xl gap-1 overflow-x-auto px-2 pr-8 text-sm [scrollbar-width:none] md:px-4 [&::-webkit-scrollbar]:hidden",
+              moreRight && "[mask-image:linear-gradient(to_right,black_calc(100%-2.5rem),transparent)] md:[mask-image:none]",
+            )}
           >
             {tabs.map((item) => {
               const isActive = item.id === activeId;

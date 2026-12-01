@@ -93,9 +93,7 @@ export function AdminCreateUserDialog({ onCreated }: { onCreated: () => void }) 
           <DialogHeader>
             <DialogTitle>{t("title")}</DialogTitle>
             <DialogDescription>
-              {t.rich("description", {
-                code: (chunks) => <code className="text-foreground">{chunks}</code>,
-              })}
+              {t("description")}
             </DialogDescription>
           </DialogHeader>
           <FieldGroup className="py-4">

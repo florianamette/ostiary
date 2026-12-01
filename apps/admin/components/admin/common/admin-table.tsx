@@ -100,7 +100,10 @@ export function TableMessageRow({ colSpan, children }: { colSpan: number; childr
   );
 }
 
-/** The footer of an admin table: what is shown, rows per page, previous and next page. */
+/**
+ * The footer of an admin table: what is shown, rows per page, previous and next page. When
+ * everything fits on the smallest page, only the summary shows: the controls would do nothing.
+ */
 export function TablePagination({
   summary,
   page,
@@ -122,58 +125,61 @@ export function TablePagination({
   loading: boolean;
   labels: { rowsPerPage: string; previous: string; next: string; page: string };
 }) {
+  const controls = totalPages > 1 || page > 0 || pageSize !== ADMIN_TABLE_PAGE_SIZES[0];
   return (
     <div className="flex flex-col gap-3 border-t px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
       <p className="text-muted-foreground text-xs sm:text-sm">{summary}</p>
-      <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-        <div className="flex items-center gap-2">
-          <span className="text-muted-foreground whitespace-nowrap text-xs">
-            {labels.rowsPerPage}
-          </span>
-          <Select
-            value={String(pageSize)}
-            onValueChange={(v) => onPageSizeChange(Number(v) as AdminTablePageSize)}
-          >
-            <SelectTrigger
-              size="sm"
-              className="w-[88px]"
-              aria-label={labels.rowsPerPage}
+      {controls ? (
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2">
+            <span className="text-muted-foreground whitespace-nowrap text-xs">
+              {labels.rowsPerPage}
+            </span>
+            <Select
+              value={String(pageSize)}
+              onValueChange={(v) => onPageSizeChange(Number(v) as AdminTablePageSize)}
             >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {ADMIN_TABLE_PAGE_SIZES.map((n) => (
-                <SelectItem key={n} value={String(n)}>
-                  {n}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+              <SelectTrigger
+                size="sm"
+                className="w-[88px]"
+                aria-label={labels.rowsPerPage}
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {ADMIN_TABLE_PAGE_SIZES.map((n) => (
+                  <SelectItem key={n} value={String(n)}>
+                    {n}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={loading || page <= 0}
+              onClick={() => onPageChange(Math.max(0, page - 1))}
+            >
+              <ChevronLeftIcon />
+              {labels.previous}
+            </Button>
+            <span className="text-muted-foreground tabular-nums text-xs sm:text-sm">
+              {labels.page}
+            </span>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={loading || page >= totalPages - 1}
+              onClick={() => onPageChange(Math.min(totalPages - 1, page + 1))}
+            >
+              {labels.next}
+              <ChevronRightIcon />
+            </Button>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={loading || page <= 0}
-            onClick={() => onPageChange(Math.max(0, page - 1))}
-          >
-            <ChevronLeftIcon />
-            {labels.previous}
-          </Button>
-          <span className="text-muted-foreground tabular-nums text-xs sm:text-sm">
-            {labels.page}
-          </span>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={loading || page >= totalPages - 1}
-            onClick={() => onPageChange(Math.min(totalPages - 1, page + 1))}
-          >
-            {labels.next}
-            <ChevronRightIcon />
-          </Button>
-        </div>
-      </div>
+      ) : null}
     </div>
   );
 }
