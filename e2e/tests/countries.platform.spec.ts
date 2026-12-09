@@ -44,7 +44,7 @@ test("the country policy decides where people can sign in and sign up from", asy
     const user = await createUser(api, "countries");
 
     await adminPage.goto("/en/security");
-    const card = adminPage.locator('[data-slot="card"]').filter({ hasText: "Countries" });
+    const card = adminPage.getByRole("main").locator('[data-slot="card"]').filter({ hasText: "Countries" });
     await card.getByRole("button", { name: "Edit" }).click();
     const dialog = adminPage.getByRole("dialog");
     await dialog.getByRole("radio", { name: "Any country except these" }).check();

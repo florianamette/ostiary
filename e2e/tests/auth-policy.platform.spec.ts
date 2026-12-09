@@ -35,7 +35,7 @@ test("the session and password policy applies to sign-up, passwords and new sess
     await expect(dialog).toHaveCount(0);
     // Each save changed only its group: the first one's changes are still there.
     await adminPage.reload();
-    await expect(adminPage.locator('[data-slot="card"]').filter({ hasText: "Session lifetime" }).getByText("1 day")).toBeVisible();
+    await expect(adminPage.getByRole("main").locator('[data-slot="card"]').filter({ hasText: "Session lifetime" }).getByText("1 day")).toBeVisible();
 
     // The auth app picks the policy up within a minute.
     const closed = page.getByText(/Sign-up with a password is off|New accounts cannot be created here/);
