@@ -36,7 +36,7 @@ test("an organization requires two-factor: a reminder during the grace period, t
   await page.waitForURL(/\/login/);
   await loginViaUi(page, user.email, user.password, false);
   await page.waitForURL(/\/two-factor\/required/);
-  await expect(page.getByText("Your organization's administrators require two-factor authentication")).toBeVisible();
+  await expect(page.getByRole("main").getByText("Your organization's administrators require two-factor authentication")).toBeVisible();
   await page.getByRole("button", { name: "Remind me later" }).click();
   await page.waitForURL(/\/consent/);
   await page.getByRole("button", { name: "Allow" }).click();
