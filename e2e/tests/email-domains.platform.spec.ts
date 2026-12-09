@@ -40,7 +40,7 @@ test("the email domain policy decides which addresses can create an account", as
 
     // Blocked domains, and throwaway services, from the console.
     await adminPage.goto("/en/security");
-    await adminPage.locator('[data-slot="card"]').filter({ hasText: "Email domains" }).getByRole("button", { name: "Edit" }).click();
+    await adminPage.getByRole("main").locator('[data-slot="card"]').filter({ hasText: "Email domains" }).getByRole("button", { name: "Edit" }).click();
     const dialog = adminPage.getByRole("dialog");
     await dialog.getByRole("radio", { name: "Any address except these domains" }).check();
     await dialog.getByRole("textbox", { name: "Blocked domains" }).fill("@Blocked-e2e.test\nnot a domain");
