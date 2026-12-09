@@ -3,7 +3,7 @@
   "info": {
     "title": "Ostiary auth API",
     "description": "The endpoints of the Ostiary auth app, served under /api/auth. Generated from Better Auth's openAPI plugin with every optional feature on. Admin endpoints need a platform admin's session; client management and API key management are not served over HTTP.",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "components": {
     "schemas": {
