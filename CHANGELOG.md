@@ -6,8 +6,77 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
 ### Added
 
+- Admin console, an organization's page: **Add existing user** finds an account (by name, email
+  or username, 20 at a time, members left out) and makes it a member with a built-in or custom
+  role, through Better Auth's `addMember`, so `organization.member.added` goes to webhooks as
+  for any membership. Audited as `organization.add_member`. Contributed by XiaoMengXinX.
+- Token claim attribute `organization_ids`: the IDs of the user's organizations, as a flat list
+  (up to 50, like `organizations`), for apps that only need the IDs. Contributed by XiaoMengXinX.
+- Inactive accounts (**Security** > **Inactive accounts**): after 180, 365 or 730 days without
+  use (never by default), an account is disabled or deleted. Activity is the latest of the last
+  sign-in, the last use of a session, the account's creation and the day the rule was turned on,
+  so turning it on affects nobody right away. The daily cron emails a warning 14 days before;
+  its **Keep my account** button (a single-use link, no sign-in needed) or any sign-in keeps
+  the account. Admins, SCIM-managed accounts and banned accounts are never touched. Disabled
+  accounts are banned with their own reason (`user.banned` webhooks carry
+  `source: "inactivity"`); deleted ones go through the normal deletion. Audited
+  (`user.inactive_disabled`, `user.inactive_deleted`, `user.inactive_kept`). New table
+  `user_last_sign_in` (migration 0024).
+- Security events for webhooks: `user.signed_in`, `user.sign_in_locked`,
+  `user.password_changed`, `user.password_reset`, `user.password_breached`,
+  `user.two_factor_enabled`, `user.two_factor_disabled`, `user.passkey_added`,
+  `user.passkey_removed` and `user.account_secured`, with the IP address, user agent, country
+  and, for a sign-in, whether the device was new. Existing endpoints keep their list of events.
+- An admin can require a password change at the next sign-in (the user's page, on the email and
+  password row), and cancel their own request. App sign-ins and the account page stop at
+  `/change-password` until it is done, as for a breached password. Audited
+  (`user.require_password_change`, `user.cancel_password_change`). New column
+  `password_breach.reason` (migration 0023).
+- Password sign-in lockout (**Security** > **Passwords**): after 5, 10 or 20 wrong passwords for
+  one email or username within 15 minutes (10 by default), password sign-in for it is refused
+  for 15 minutes from every IP address, with the rate limiter's answer (`RATE_LIMITED`,
+  `Retry-After`), so it says nothing about which accounts exist. Passkeys, codes, links, social
+  sign-in and SSO keep working. Recorded in Recent activity and the audit log
+  (`user.sign_in_locked`).
+- Security change emails: a password changed or reset, two-factor turned on or off, or a passkey
+  added or removed emails the account what changed, when, from which browser and IP address,
+  with a **This wasn't me** button. On by default (**Security** > **Security emails**); not sent
+  for an admin's changes or during impersonation.
+- Sign-in by country (**Security** > **Countries**): any country, only listed countries, or any
+  country except listed ones. The country comes from `COUNTRY_HEADER` (a header a trusted proxy
+  sets, such as `cf-ipcountry`; on Vercel, `x-vercel-ip-country` is used without it) or
+  `GEOIP_DATABASE` (a MaxMind GeoLite2 Country file, read with the new `maxmind` dependency).
+  Without either, the setting cannot be turned on. It is checked when any session starts and when
+  any account is created; platform admins and unknown countries are always allowed. A refusal
+  answers `COUNTRY_NOT_ALLOWED` (400) and is audited (`security.country_refused`). The country
+  also shows next to sign-ins in Recent activity, the sessions list and the admin user page, and
+  in the new-device email. New columns `account_event.country` and `session.country`
+  (migration 0022).
+- Sign-in links: the sign-in code email has a **Sign in** button next to the code (Better Auth's
+  `magicLink`, same 10 minutes, one use and rate limit as the code; existing accounts only). It
+  opens a page that names the account and signs in on a click, so mail scanners sign nothing in.
+  It resumes an app's sign-in, and accounts with two-factor stop at the second step.
+- Breached passwords at sign-in: after a password sign-in, the password is checked against Have I
+  Been Pwned (2.5 s at most; a failed check never blocks the sign-in). A breached password sends
+  app sign-ins and the account page to `/change-password` until it is changed, then the app's
+  sign-in resumes. Audited (`user.password_breached`). Off with `PASSWORD_BREACH_CHECK=off`. New
+  table `password_breach` (migration 0021).
+- Recent activity on the account page: sign-ins (browser, IP address, new device), password,
+  email and two-factor changes, passkeys, sessions signed out and "This wasn't me", for the last
+  30 days, with **Sign out** on a sign-in whose session is still open. Kept as long as sign-in
+  events (`AUTH_EVENT_RETENTION_DAYS`) and included in the account export. New table
+  `account_event` (migration 0020).
+- New-device emails: a sign-in from a browser the account has not used before emails the time,
+  browser, system and IP address, with **This wasn't me** (`/secure-account`): one click signs
+  out every session, revokes the account's app tokens and sends a password reset link; opening
+  the page alone changes nothing. Not sent for the first device, a browser and IP address of an
+  open session, SSO or impersonation. On by default (**Security** > **Security emails**).
+  Browsers are remembered by a hashed random ID for 400 days. Audited
+  (`user.new_device_sign_in`, `user.secure_account`). New table `known_device` (migration 0019).
 - `PASSWORD_BREACH_CHECK=off` turns off the Have I Been Pwned check of new passwords, for a
   server that cannot reach `api.pwnedpasswords.com`: there, every sign-up, password change,
   reset and admin-set password failed with "Failed to check password". On by default; set the
@@ -102,6 +171,12 @@ All notable changes are documented here. The format follows
 
 ### Upgrading
 
+- Migrations `0016` to `0024` only add tables and columns; `pnpm db:migrate` applies them.
+- Optional new environment variables, on the auth app and the admin console: `COUNTRY_HEADER`
+  and `GEOIP_DATABASE` (sign-in by country). New security emails go out by default: new-device
+  sign-ins and security changes (both can be turned off on **Security**).
+- Development dependencies: dotenv 18, ESLint 10, Vitest 5; runtime: lucide-react 1,
+  framer-motion 14, and 24 minor and patch updates.
 - Email-change codes sent before the upgrade stop working: Better Auth now binds each code to
   the account and the new address it was sent for. Users ask for a new one.
 
@@ -124,6 +199,23 @@ All notable changes are documented here. The format follows
 
 ### Changed
 
+- Account page: each tab (Overview, Profile, Organizations, Security, Recent activity, Connected
+  apps, API keys, Your data) is its own page under `/dashboard`; links to the old anchors
+  (`/dashboard#security` and others) are forwarded. Overview is a security checklist (email
+  verified, two-factor, passkey, other signed-in devices).
+- Admin console, **Security**: **Settings** and **Monitoring** tabs; the session and password
+  policy is five cards, each saved on its own (a save only sends its own fields). Webhook events
+  are in three folded groups with select-all. Organizations, SSO and APIs open their create forms
+  in dialogs, and SSO shows the callback URL and SP values before the form.
+- Sign-in: a refused sign-in is shown in the form, above the button, instead of a toast that
+  fades. "Sign in with SSO" is a button with the other methods; English says "Sign in"
+  throughout.
+- Dates use the app's time zone everywhere (sessions, passkeys and API keys used the browser's),
+  and `TZ=":UTC"` (Vercel) is read as UTC instead of printing raw dates.
+- Admin tables hide the pager when everything fits; audit details show values as `key=value`
+  instead of JSON. A slow console page shows its loading state inside the console.
+- CI: GitHub Actions on their current major versions, a 7-day Dependabot cooldown, and
+  `pnpm dedupe --check`.
 - Better Auth's deferred work (rate-limit cleanup, timing padding) runs after the response
   through Next.js `after()` (`advanced.backgroundTasks`), so a request no longer waits for it
   and Vercel keeps it running. Better Auth is loaded from `better-auth/minimal`: Ostiary uses the
@@ -136,6 +228,12 @@ All notable changes are documented here. The format follows
 
 ### Fixed
 
+- "Sign in with SSO" during an app's sign-in opened the dashboard after the identity provider
+  instead of going on to the app; the SSO page now keeps the app's context and look (#170). The
+  two-factor step also passes on where the app's sign-in resumes.
+- After accepting an organization invitation, the dashboard opened without the language prefix.
+- Admin pages that use a form schema reported a CSP violation (`script-src eval`): zod no longer
+  tries to compile validators in the browser.
 - A passkey sign-in on the login page an app sent the person to opened their dashboard instead of
   going on to the app (consent, then back to the app). It resumes the app's sign-in now, as a
   password sign-in does (#110).
