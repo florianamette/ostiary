@@ -143,7 +143,7 @@ test("two-factor authentication: a social sign-in asks for the code, and never l
   await gitlabSignIn(page, request, profile);
   await page.waitForURL(/\/two-factor/);
   expect(await getSession(page.request)).toBeNull();
-  await page.locator("#two-factor-code").fill(await freshTotp(secret));
+  await page.getByRole("main").locator("#two-factor-code").fill(await freshTotp(secret));
   await page.getByRole("button", { name: "Verify" }).click();
   await page.waitForURL((url) => !url.pathname.includes("two-factor"));
   expect((await getSession(page.request))?.user.email).toBe(user.email);
