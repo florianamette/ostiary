@@ -46,9 +46,12 @@ function needsTwoFactor(data: unknown): boolean {
  * After a sign-in that needs a second factor. Same query string: it carries the callbackURL
  * and, for an app's sign-in, the signed OAuth request that resumes once the code is verified.
  */
-function continueToTwoFactor(locale: string) {
+function continueToTwoFactor(locale: string, callbackURL: string) {
+  // An app's signed request carries no callbackURL: add the resolved one, like One Tap does.
+  const params = new URLSearchParams(window.location.search)
+  if (!params.has("callbackURL")) params.set("callbackURL", callbackURL)
   // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full load: the sign-in set a two-factor cookie
-  window.location.assign(`/${locale}/two-factor${window.location.search}`)
+  window.location.assign(`/${locale}/two-factor?${params.toString()}`)
 }
 
 /** Marks the sign-in method this browser used last. */
@@ -109,6 +112,14 @@ export function LoginForm({
     searchParams.get("callbackURL"),
     appLink?.resumePath ?? `/${locale}`,
   )
+  // SSO leaves for the identity provider: it takes the app's look and where to come back to
+  // (an explicit callbackURL still wins over the app's resume path, as above).
+  const ssoHref = (() => {
+    const [path, query = ""] = withAppContext("/sso", appLink).split("?")
+    const params = new URLSearchParams(query)
+    params.set("callbackURL", callbackURL)
+    return `${path}?${params.toString()}`
+  })()
   const showPostRegisterHint = searchParams.get("registered") === "1"
   // Signing in one more account (account menu, select-account page): the others stay signed in.
   const addingAccount = searchParams.get("addAccount") === "1"
@@ -179,7 +190,7 @@ export function LoginForm({
             { username: trimmed, password, callbackURL },
             { headers, onError: handleSignInError },
           );
-      if (needsTwoFactor(data)) continueToTwoFactor(locale);
+      if (needsTwoFactor(data)) continueToTwoFactor(locale, callbackURL);
       // Signed in: the browser is on its way to the callback (or the two-factor step), so the
       // form stays disabled rather than inviting a second submit.
       leaving = Boolean(data);
@@ -220,7 +231,7 @@ export function LoginForm({
           callbackURL={callbackURL}
           captcha={captchaConfig}
           onUsePassword={() => setMode("password")}
-          onTwoFactor={() => continueToTwoFactor(locale)}
+          onTwoFactor={() => continueToTwoFactor(locale, callbackURL)}
         />
       </div>
     );
@@ -234,7 +245,7 @@ export function LoginForm({
           callbackURL={callbackURL}
           captcha={captchaConfig}
           onUsePassword={() => setMode("password")}
-          onTwoFactor={() => continueToTwoFactor(locale)}
+          onTwoFactor={() => continueToTwoFactor(locale, callbackURL)}
         />
       </div>
     );
@@ -358,7 +369,7 @@ export function LoginForm({
                 ) : null}
                 {/* Organization SSO: a sign-in method like the others, not a footnote. */}
                 <Button type="button" variant="outline" className="mt-2 w-full sm:w-auto" asChild>
-                  <Link href="/sso">{tSso("signInLink")}</Link>
+                  <Link href={ssoHref}>{tSso("signInLink")}</Link>
                 </Button>
                 <SocialSignInButtons
                   providers={socialProviders}
