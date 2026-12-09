@@ -49,7 +49,7 @@ test("an organization requires two-factor: a reminder during the grace period, t
   await query(`update "user" set created_at = now() - interval '30 days' where id = $1`, [row!.id]);
   await signIn();
   await page.waitForURL(/\/two-factor\/required/);
-  await expect(page.getByText("Turn it on to continue.")).toBeVisible();
+  await expect(page.getByRole("main").getByText("Turn it on to continue.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Remind me later" })).toHaveCount(0);
   await page.getByRole("link", { name: "Set up two-factor authentication" }).click();
   await page.waitForURL(/\/dashboard\/security\?continue=/);

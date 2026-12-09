@@ -34,7 +34,7 @@ test("the two-factor step during an app's sign-in goes on to the app", async ({ 
   await page.waitForURL(/\/two-factor/);
   // The step knows where the app's sign-in resumes, whether or not the server redirects itself.
   expect(new URL(page.url()).searchParams.get("callbackURL")).toMatch(RESUME_PATH);
-  await page.locator("#two-factor-code").fill(await freshTotp(secret));
+  await page.getByRole("main").locator("#two-factor-code").fill(await freshTotp(secret));
   await page.getByRole("button", { name: "Verify" }).click();
 
   await expect(page).toHaveURL(/\/consent/, { timeout: 15_000 });
