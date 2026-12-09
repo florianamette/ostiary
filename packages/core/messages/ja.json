@@ -559,7 +559,8 @@
             "organization_role": "アクティブな組織でのロール",
             "organization_permissions": "アクティブな組織での権限",
             "organization_teams": "アクティブな組織でのチーム",
-            "organizations": "組織のメンバーシップ"
+            "organizations": "組織のメンバーシップ",
+            "organization_ids": "所属組織の ID"
           }
         },
         "actions": {
@@ -2012,6 +2013,7 @@
             "delete": "組織を削除",
             "invite": "メンバーを招待",
             "cancel_invitation": "招待をキャンセル",
+            "add_member": "メンバーを追加しました",
             "update_member_role": "メンバーのロールを変更",
             "remove_member": "メンバーを削除",
             "create_role": "組織ロールを作成",
@@ -2336,6 +2338,8 @@
           "cancelInvitation": "招待をキャンセル",
           "invitationCancelled": "招待をキャンセルしました",
           "invitationSent": "招待を送信しました",
+          "addExistingUser": "既存ユーザーを追加",
+          "memberAdded": "メンバーを追加しました。",
           "inviteByEmail": "メールで招待",
           "sendInvitation": "招待を送信"
         },
@@ -2409,6 +2413,8 @@
           "publicMembers": "すべてのアカウントは Public ワークスペースに属しています。",
           "invalidEmail": "有効なメールアドレスを入力してください。",
           "noInvitations": "この組織は招待を受け付けていません。",
+          "userNotFound": "ユーザーが見つかりません。",
+          "membershipLimitReached": "組織のメンバー数が上限に達しています。",
           "alreadyMember": "このユーザーはすでにメンバーです。",
           "invitationNotFound": "招待が見つかりません。",
           "requestFailed": "リクエストに失敗しました。",

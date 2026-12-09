@@ -559,7 +559,8 @@
             "organization_role": "Rolle i aktiv organisasjon",
             "organization_permissions": "Tillatelser i den aktive organisasjonen",
             "organization_teams": "Team i den aktive organisasjonen",
-            "organizations": "Medlemskap i organisasjoner"
+            "organizations": "Medlemskap i organisasjoner",
+            "organization_ids": "ID-er for organisasjoner brukeren er medlem av"
           }
         },
         "actions": {
@@ -2012,6 +2013,7 @@
             "delete": "Slettet organisasjon",
             "invite": "Inviterte medlem",
             "cancel_invitation": "Avbrøt invitasjon",
+            "add_member": "La til et medlem",
             "update_member_role": "Endret medlemsrolle",
             "remove_member": "Fjernet medlem",
             "create_role": "Opprettet en organisasjonsrolle",
@@ -2336,6 +2338,8 @@
           "cancelInvitation": "Avbryt invitasjon",
           "invitationCancelled": "Invitasjonen er avbrutt",
           "invitationSent": "Invitasjonen er sendt",
+          "addExistingUser": "Legg til eksisterende bruker",
+          "memberAdded": "Medlem lagt til.",
           "inviteByEmail": "Inviter via e-post",
           "sendInvitation": "Send invitasjon"
         },
@@ -2409,6 +2413,8 @@
           "publicMembers": "Alle kontoer tilhører det offentlige arbeidsområdet.",
           "invalidEmail": "Skriv inn en gyldig e-postadresse.",
           "noInvitations": "Denne organisasjonen tar ikke imot invitasjoner.",
+          "userNotFound": "Fant ikke brukeren.",
+          "membershipLimitReached": "Organisasjonen har nådd maksimalt antall medlemmer.",
           "alreadyMember": "Denne personen er allerede medlem.",
           "invitationNotFound": "Fant ikke invitasjonen.",
           "requestFailed": "Forespørselen mislyktes.",

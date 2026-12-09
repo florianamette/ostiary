@@ -559,7 +559,8 @@
             "organization_role": "Role v aktivní organizaci",
             "organization_permissions": "Oprávnění v aktivní organizaci",
             "organization_teams": "Týmy v aktivní organizaci",
-            "organizations": "Členství v organizacích"
+            "organizations": "Členství v organizacích",
+            "organization_ids": "ID organizací, jejichž je uživatel členem"
           }
         },
         "actions": {
@@ -2012,6 +2013,7 @@
             "delete": "Smazání organizace",
             "invite": "Pozvání člena",
             "cancel_invitation": "Zrušení pozvánky",
+            "add_member": "Přidal člena",
             "update_member_role": "Změna role člena",
             "remove_member": "Odebrání člena",
             "create_role": "Vytvořena role organizace",
@@ -2336,6 +2338,8 @@
           "cancelInvitation": "Zrušit pozvánku",
           "invitationCancelled": "Pozvánka zrušena",
           "invitationSent": "Pozvánka odeslána",
+          "addExistingUser": "Přidat existujícího uživatele",
+          "memberAdded": "Člen byl přidán.",
           "inviteByEmail": "Pozvat e-mailem",
           "sendInvitation": "Odeslat pozvánku"
         },
@@ -2409,6 +2413,8 @@
           "publicMembers": "Každý účet patří do pracovního prostoru Public.",
           "invalidEmail": "Zadejte platnou e-mailovou adresu.",
           "noInvitations": "Tato organizace nepřijímá pozvánky.",
+          "userNotFound": "Uživatel nebyl nalezen.",
+          "membershipLimitReached": "Organizace dosáhla limitu počtu členů.",
           "alreadyMember": "Tato osoba už je členem.",
           "invitationNotFound": "Pozvánka nebyla nalezena.",
           "requestFailed": "Požadavek selhal.",

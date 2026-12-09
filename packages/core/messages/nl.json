@@ -559,7 +559,8 @@
             "organization_role": "Rol in de actieve organisatie",
             "organization_permissions": "Rechten in de actieve organisatie",
             "organization_teams": "Teams in de actieve organisatie",
-            "organizations": "Lidmaatschappen van organisaties"
+            "organizations": "Lidmaatschappen van organisaties",
+            "organization_ids": "ID’s van organisaties waarvan de gebruiker lid is"
           }
         },
         "actions": {
@@ -2012,6 +2013,7 @@
             "delete": "Organisatie verwijderd",
             "invite": "Lid uitgenodigd",
             "cancel_invitation": "Uitnodiging geannuleerd",
+            "add_member": "Heeft een lid toegevoegd",
             "update_member_role": "Rol van lid gewijzigd",
             "remove_member": "Lid verwijderd",
             "create_role": "Organisatierol gemaakt",
@@ -2336,6 +2338,8 @@
           "cancelInvitation": "Uitnodiging annuleren",
           "invitationCancelled": "Uitnodiging geannuleerd",
           "invitationSent": "Uitnodiging verstuurd",
+          "addExistingUser": "Bestaande gebruiker toevoegen",
+          "memberAdded": "Lid toegevoegd.",
           "inviteByEmail": "Uitnodigen via e-mail",
           "sendInvitation": "Uitnodiging versturen"
         },
@@ -2409,6 +2413,8 @@
           "publicMembers": "Elk account hoort bij de werkruimte Public.",
           "invalidEmail": "Voer een geldig e-mailadres in.",
           "noInvitations": "Deze organisatie accepteert geen uitnodigingen.",
+          "userNotFound": "Gebruiker niet gevonden.",
+          "membershipLimitReached": "De organisatie heeft het maximale aantal leden bereikt.",
           "alreadyMember": "Deze persoon is al lid.",
           "invitationNotFound": "Uitnodiging niet gevonden.",
           "requestFailed": "Verzoek mislukt.",

@@ -559,7 +559,8 @@
             "organization_role": "Roll i aktiv organisation",
             "organization_permissions": "Behörigheter i den aktiva organisationen",
             "organization_teams": "Team i den aktiva organisationen",
-            "organizations": "Medlemskap i organisationer"
+            "organizations": "Medlemskap i organisationer",
+            "organization_ids": "ID:n för organisationer som användaren tillhör"
           }
         },
         "actions": {
@@ -2012,6 +2013,7 @@
             "delete": "Raderade organisation",
             "invite": "Bjöd in medlem",
             "cancel_invitation": "Avbröt inbjudan",
+            "add_member": "Lade till en medlem",
             "update_member_role": "Ändrade medlemsroll",
             "remove_member": "Tog bort medlem",
             "create_role": "Skapade en organisationsroll",
@@ -2336,6 +2338,8 @@
           "cancelInvitation": "Avbryt inbjudan",
           "invitationCancelled": "Inbjudan har avbrutits",
           "invitationSent": "Inbjudan har skickats",
+          "addExistingUser": "Lägg till befintlig användare",
+          "memberAdded": "Medlem tillagd.",
           "inviteByEmail": "Bjud in via e-post",
           "sendInvitation": "Skicka inbjudan"
         },
@@ -2409,6 +2413,8 @@
           "publicMembers": "Alla konton tillhör den publika arbetsytan.",
           "invalidEmail": "Ange en giltig e-postadress.",
           "noInvitations": "Den här organisationen tar inte emot inbjudningar.",
+          "userNotFound": "Användaren hittades inte.",
+          "membershipLimitReached": "Organisationen har nått det högsta antalet medlemmar.",
           "alreadyMember": "Den här personen är redan medlem.",
           "invitationNotFound": "Inbjudan hittades inte.",
           "requestFailed": "Begäran misslyckades.",

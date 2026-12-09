@@ -559,7 +559,8 @@
             "organization_role": "Função na organização ativa",
             "organization_permissions": "Permissões na organização ativa",
             "organization_teams": "Equipas na organização ativa",
-            "organizations": "Participação em organizações"
+            "organizations": "Participação em organizações",
+            "organization_ids": "IDs das organizações das quais o usuário é membro"
           }
         },
         "actions": {
@@ -2012,6 +2013,7 @@
             "delete": "Excluiu organização",
             "invite": "Convidou membro",
             "cancel_invitation": "Cancelou convite",
+            "add_member": "Adicionou um membro",
             "update_member_role": "Alterou a função de membro",
             "remove_member": "Removeu membro",
             "create_role": "Criou uma função da organização",
@@ -2336,6 +2338,8 @@
           "cancelInvitation": "Cancelar convite",
           "invitationCancelled": "Convite cancelado",
           "invitationSent": "Convite enviado",
+          "addExistingUser": "Adicionar usuário existente",
+          "memberAdded": "Membro adicionado.",
           "inviteByEmail": "Convidar por e-mail",
           "sendInvitation": "Enviar convite"
         },
@@ -2409,6 +2413,8 @@
           "publicMembers": "Todas as contas pertencem ao espaço de trabalho Public.",
           "invalidEmail": "Insira um endereço de e-mail válido.",
           "noInvitations": "Esta organização não aceita convites.",
+          "userNotFound": "Usuário não encontrado.",
+          "membershipLimitReached": "A organização atingiu o limite de membros.",
           "alreadyMember": "Esta pessoa já é membro.",
           "invitationNotFound": "Convite não encontrado.",
           "requestFailed": "A solicitação falhou.",

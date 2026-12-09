@@ -559,7 +559,8 @@
             "organization_role": "Etkin kuruluştaki rol",
             "organization_permissions": "Etkin kuruluştaki izinler",
             "organization_teams": "Etkin kuruluştaki ekipler",
-            "organizations": "Kuruluş üyelikleri"
+            "organizations": "Kuruluş üyelikleri",
+            "organization_ids": "Kullanıcının üye olduğu kuruluşların kimlikleri"
           }
         },
         "actions": {
@@ -2012,6 +2013,7 @@
             "delete": "Kuruluşu sildi",
             "invite": "Üye davet etti",
             "cancel_invitation": "Daveti iptal etti",
+            "add_member": "Bir üye ekledi",
             "update_member_role": "Üye rolünü değiştirdi",
             "remove_member": "Üyeyi çıkardı",
             "create_role": "Kuruluş rolü oluşturuldu",
@@ -2336,6 +2338,8 @@
           "cancelInvitation": "Daveti iptal et",
           "invitationCancelled": "Davet iptal edildi",
           "invitationSent": "Davet gönderildi",
+          "addExistingUser": "Mevcut kullanıcıyı ekle",
+          "memberAdded": "Üye eklendi.",
           "inviteByEmail": "E-postayla davet et",
           "sendInvitation": "Davet gönder"
         },
@@ -2409,6 +2413,8 @@
           "publicMembers": "Her hesap Public çalışma alanına aittir.",
           "invalidEmail": "Geçerli bir e-posta adresi girin.",
           "noInvitations": "Bu kuruluş davet kabul etmiyor.",
+          "userNotFound": "Kullanıcı bulunamadı.",
+          "membershipLimitReached": "Kuruluş üye sınırına ulaştı.",
           "alreadyMember": "Bu kişi zaten üye.",
           "invitationNotFound": "Davet bulunamadı.",
           "requestFailed": "İstek başarısız oldu.",
