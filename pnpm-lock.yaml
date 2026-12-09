@@ -70,8 +70,8 @@ catalogs:
       specifier: 2.1.1
       version: 2.1.1
     disposable-email-domains-js:
-      specifier: 1.26.0
-      version: 1.26.0
+      specifier: 2.4.0
+      version: 2.4.0
     dotenv:
       specifier: 18.0.10
       version: 18.0.10
@@ -445,7 +445,7 @@ importers:
         version: 2.1.1
       disposable-email-domains-js:
         specifier: 'catalog:'
-        version: 1.26.0
+        version: 2.4.0
       dotenv:
         specifier: 'catalog:'
         version: 18.0.10
@@ -3490,8 +3490,8 @@ packages:
     resolution: {integrity: sha512-DPi0FmjiSU5EvQV0++GFDOJ9ASQUVFh5kD+OzOnYdi7n3Wpm9hWWGfB/O2blfHcMVTL5WkQXSnRiK9makhrcnw==}
     engines: {node: '>=0.3.1'}
 
-  disposable-email-domains-js@1.26.0:
-    resolution: {integrity: sha512-pSqALZAiuw6HDC1HqhhtvShRnniUNObQ6kzwa5N280XbyxxCPBZnQQ7fO6Uk/CNTi4cAaKE1UZl3Mc30Zfj4UA==}
+  disposable-email-domains-js@2.4.0:
+    resolution: {integrity: sha512-O8Y0HtaLEtdmSbkFneiJYvujO8k9ktiW4CiHWb3W8i9rRXrtktdMSsCxqRIF7tvh7if1PDJXIr4Kq5P0ZRycYA==}
 
   doctrine@2.1.0:
     resolution: {integrity: sha512-35mSku4ZXK0vfCuHEDAwt55dg2jNajHZ1odvF+8SSr82EsZY4QmXfuWso8oEd8zRhVObSN18aM0CjSdoBX7zIw==}
@@ -8271,7 +8271,7 @@ snapshots:
 
   diff@8.0.4: {}
 
-  disposable-email-domains-js@1.26.0: {}
+  disposable-email-domains-js@2.4.0: {}
 
   doctrine@2.1.0:
     dependencies:
